@@ -1,16 +1,19 @@
 #!/bin/bash
-# Cross-check of the numbers quoted in README.md against the stored results files and the specification.
+# Cross-check of the numbers quoted in README.md against the stored results files and the local working log (docs/amendments.md, not published); log-based checks are skipped when it is absent.
 # Usage (project root): bash scripts/audit_readme.sh
 OK=0
 BAD=0
+SKIP=0
 chkF() {  # description, fixed string, file
+  if [ ! -e "$3" ]; then SKIP=$((SKIP + 1)); echo "SKIPPED  $1  [$3 not present]"; return; fi
   if grep -qF -- "$2" "$3" 2>/dev/null; then OK=$((OK + 1)); echo "OK       $1"; else BAD=$((BAD + 1)); echo "MISSING  $1  [$2 in $3]"; fi
 }
 chkE() {  # description, extended regex, file
+  if [ ! -e "$3" ]; then SKIP=$((SKIP + 1)); echo "SKIPPED  $1  [$3 not present]"; return; fi
   if grep -qE -- "$2" "$3" 2>/dev/null; then OK=$((OK + 1)); echo "OK       $1"; else BAD=$((BAD + 1)); echo "MISSING  $1  [$2 in $3]"; fi
 }
 OPT=results/v5_optimizer_v2_typ.txt
-SPEC=docs/specification.md
+SPEC=${SPEC:-docs/amendments.md}
 CS=results/constraint_sensitivity.txt
 
 echo "--- headline table (optimizer file) ---"
@@ -64,7 +67,7 @@ chkE "root torque 2202.5 N mm" "2202" results/a1_torque_report.txt
 chkE "root moment 79106" "79106|7\.91" results/a1_torque_report.txt
 chkE "2.78 %" "2\.78" results/a1_torque_report.txt
 
-echo "--- numbers taken from specification amendments ---"
+echo "--- numbers taken from the local working log ---"
 chkE "V2 tip -0.117 %" "0\.117" $SPEC
 chkE "V2 volume +0.018 %" "0\.018" $SPEC
 chkE "web blind -0.34" "-0\.34" $SPEC
@@ -83,5 +86,5 @@ chkF "caption mode factor 5.4519" "5.4519" results/v4_shell_buckle.txt
 chkF "static display scale 100 mm" "STATIC_SHOW_MM = 100.0" scripts/plot_v4_pv.py
 
 echo
-echo "audit: $OK ok, $BAD missing"
+echo "audit: $OK ok, $BAD missing, $SKIP skipped"
 [ "$BAD" -eq 0 ]

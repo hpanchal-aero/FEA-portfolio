@@ -68,7 +68,7 @@ OK       solid cap stress 0.638 %
 OK       root torque 2202.5 N mm
 OK       root moment 79106
 OK       2.78 %
---- numbers taken from specification amendments ---
+--- numbers taken from the local working log ---
 OK       V2 tip -0.117 %
 OK       V2 volume +0.018 %
 OK       web blind -0.34
@@ -86,4 +86,4 @@ OK       caption mode factor 3.5627
 OK       caption mode factor 5.4519
 OK       static display scale 100 mm
 
-audit: 81 ok, 0 missing
+audit: 81 ok, 0 missing, 0 skipped

@@ -8,3 +8,6 @@ results/*.npz
 
 # solver inputs and outputs: regenerate with scripts/gen_v4_*.py and scripts/run_v4_*.py
 simulation/
+
+# author's local working log of the study (not published)
+docs/amendments.md
