@@ -1,0 +1,12 @@
+check                                                             value      reference   rel.diff
+Iy = 2 tc bc^3/12 + hw tw^3/12                                86.613333      86.613333   0.00e+00  ok
+J = (2 bc tc^3 + hw tw^3)/3                                   10.453333      10.453333   1.70e-16  ok
+Cw = Iy hs^2/4 with hs = hw + tc                              20808.853      20808.853   0.00e+00  ok
+M_cr, Cw = 0: (pi/L) sqrt(E Iy G J)                           21184.402      21184.402   0.00e+00  ok
+M_cr, J -> 0: pi^2 E sqrt(Iy Cw)/L^2                          24214.393      24214.393   3.67e-14  ok
+M_cr explicit hand formula, L = 200 mm                        32173.214      32173.214   0.00e+00  ok
+M_cr vs NCCI SN003b Eq. 3 form (C1 = 1), L = 200 mm           32173.214      32173.214   1.13e-16  ok
+M_cr scales as 1/L in the long-beam limit (L, 100 L)          21184.402      21184.402   1.72e-16  ok
+
+criteria: every check within the stated tolerance
+RESULT: PASS

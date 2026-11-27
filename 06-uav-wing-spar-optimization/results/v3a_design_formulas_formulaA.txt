@@ -1,0 +1,19 @@
+check                                                                 value      reference   rel.diff
+cap design, b 5, t 0.5, a 100 vs hand arithmetic                  256.59086      256.59086   0.00e+00  ok
+cap design vs D5 driver formula, 12 cases (worst)                         1              1   2.22e-16  ok
+web design, tw 1.5, hw 30, a 100 vs hand arithmetic               930.56176      930.56176   0.00e+00  ok
+web design vs D7 driver formula, 9 cases (worst)                          1              1   0.00e+00  ok
+cap design -> thin-plate formula as t/b -> 0                  2.8155881e-08  2.8155901e-08   7.20e-07  ok
+cap design at t/b = 0.5 uses the knock-down at t/b = 0.2          6025.3628      6025.3628   0.00e+00  ok
+cap design positive at t/b = 2                                                                        ok
+factors M = 1e+05: web                                            7.3006238      7.3006238   0.00e+00  ok
+factors M = 1e+05: cap                                            14.593125      14.593125   0.00e+00  ok
+factors M = 1e+05: LTB                                            4.3869997      4.3869997   0.00e+00  ok
+no flag when the cap factor is above 3                                                                ok
+factors M = 1e+06: web                                            7.3006238      7.3006238   0.00e+00  ok
+factors M = 1e+06: cap                                            1.4593125      1.4593125   0.00e+00  ok
+factors M = 1e+06: LTB                                           0.43869997     0.43869997   0.00e+00  ok
+cap flag raised (t/b 0.44 > 0.2, cap factor below 3)                                                  ok
+
+criteria: every check within the stated tolerance
+RESULT: PASS

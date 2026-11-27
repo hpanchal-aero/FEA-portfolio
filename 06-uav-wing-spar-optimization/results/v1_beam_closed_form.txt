@@ -1,0 +1,13 @@
+closed form (a): M_root 79106.3729 N*mm, v_tip 24.657992 mm
+quadrature route (a): v_tip 24.657992 mm, differs from closed form by 4.18e-13 %
+closed form (b): M_root 5181.64200 N*mm, v_tip -1.772107e+00 mm
+
+     N    V_root[%]  M_root_a[%]   v_tip_a[%]  M_root_b[%]   v_tip_b[%]
+   501   -3.348e-03   -7.686e-03   -1.109e-02   -1.229e-13   -1.253e-13
+  1001   -1.184e-03   -2.739e-03   -3.967e-03    8.601e-13    4.887e-13
+  2001   -4.185e-04   -9.735e-04   -1.414e-03    1.755e-12    1.278e-12
+  4001   -1.480e-04   -3.455e-04   -5.030e-04    2.299e-12    2.042e-12
+
+observed order of v_tip (a), N = 501 -> 2001: 1.49
+criteria: all errors at N = 2001 below 0.05 %; quadrature route within 1e-6 %; order in [1.0, 2.5]
+RESULT: PASS

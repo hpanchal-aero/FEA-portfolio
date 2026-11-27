@@ -1,0 +1,13 @@
+seed diagnostic in 62 s (16 cores)
+Al7075T6 N 2 seed 1 mass 206.643 feas True obj 206.643 tw 0.500 bc 18.635 tcr 1.000 tct 1.000 xc 0.200 ltbm 1.0005 nit 327 Optimization terminated successfully.
+Al7075T6 N 2 seed 2 mass 216.452 feas True obj 216.452 tw 0.500 bc 9.121 tcr 3.420 tct 1.000 xc 0.200 ltbm 1.0005 nit 351 Optimization terminated successfully.
+Al7075T6 N 2 seed 3 mass 216.452 feas True obj 216.452 tw 0.500 bc 9.121 tcr 3.420 tct 1.000 xc 0.200 ltbm 1.0005 nit 307 Optimization terminated successfully.
+Al7075T6 N 2 seed 4 mass 206.643 feas True obj 206.643 tw 0.500 bc 18.635 tcr 1.000 tct 1.000 xc 0.200 ltbm 1.0005 nit 307 Optimization terminated successfully.
+Al7075T6 N 2 seed 5 mass 216.452 feas True obj 216.452 tw 0.500 bc 9.121 tcr 3.420 tct 1.000 xc 0.200 ltbm 1.0005 nit 361 Optimization terminated successfully.
+Al7075T6 N 2 seed 6 mass 206.643 feas True obj 206.643 tw 0.500 bc 18.635 tcr 1.000 tct 1.000 xc 0.200 ltbm 1.0005 nit 317 Optimization terminated successfully.
+Ti6Al4V  N 3 seed 1 mass 257.527 feas True obj 257.527 tw 0.500 bc 13.097 tcr 1.000 tct 1.000 xc 0.200 ltbm 1.0005 nit 332 Optimization terminated successfully.
+Ti6Al4V  N 3 seed 2 mass 265.344 feas True obj 265.344 tw 0.500 bc 7.460 tcr 2.797 tct 1.000 xc 0.200 ltbm 1.0005 nit 318 Optimization terminated successfully.
+Ti6Al4V  N 3 seed 3 mass 257.527 feas True obj 257.527 tw 0.500 bc 13.097 tcr 1.000 tct 1.000 xc 0.200 ltbm 1.0005 nit 343 Optimization terminated successfully.
+Ti6Al4V  N 3 seed 4 mass 257.527 feas True obj 257.527 tw 0.500 bc 13.097 tcr 1.000 tct 1.000 xc 0.200 ltbm 1.0005 nit 301 Optimization terminated successfully.
+Ti6Al4V  N 3 seed 5 mass 257.527 feas True obj 257.527 tw 0.500 bc 13.097 tcr 1.000 tct 1.000 xc 0.200 ltbm 1.0005 nit 299 Optimization terminated successfully.
+Ti6Al4V  N 3 seed 6 mass 257.527 feas True obj 257.527 tw 0.500 bc 13.097 tcr 1.000 tct 1.000 xc 0.200 ltbm 1.0005 nit 336 Optimization terminated successfully.

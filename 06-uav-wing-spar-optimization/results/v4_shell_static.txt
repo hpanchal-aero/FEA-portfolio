@@ -1,0 +1,101 @@
+====================================================================================================
+design baseline [('bc', 8.0), ('n', 4), ('tcr', 3.0), ('tct', 3.0), ('tw', 2.0), ('xc', 0.3)]
+beam tip deflection: design section 17.5082 mm, idealised shell section 16.0081 mm (ratio 0.9143)
+
+mesh nz 150, nxf 4, nyw 4: FE tip deflection 16.0175 mm, tip ux 0.000e+00 mm
+  deflection  z[mm]  FE uy[mm]  beam(ideal)  diff[percent]
+              200.0     0.9970      0.9846    1.269
+              400.0     3.6158      3.5958    0.556
+              600.0     7.3189      7.2972    0.298
+              800.0    11.5863     11.5683    0.155
+             1000.0    16.0175     16.0081    0.059
+  top-flange stress  z[mm]  FE syy[MPa]  beam[MPa]  diff[percent]   (rows with 200 <= z <= 800 mm: 90)
+                     203.3     -43.705    -43.478    0.523
+                     396.7     -26.094    -25.966    0.493
+                     596.7     -11.629    -11.575    0.469
+                     796.7      -2.581     -2.569    0.464
+  stress over all rows: max |diff| 0.523 %, mean diff +0.065 %; mean |sxx|/|syy| 0.004, mean |szz|/|syy| 0.000
+
+mesh nz 300, nxf 6, nyw 6: FE tip deflection 16.0186 mm, tip ux 0.000e+00 mm
+  deflection  z[mm]  FE uy[mm]  beam(ideal)  diff[percent]
+              200.0     0.9971      0.9846    1.280
+              400.0     3.6161      3.5958    0.564
+              600.0     7.3195      7.2972    0.306
+              800.0    11.5871     11.5683    0.163
+             1000.0    16.0186     16.0081    0.066
+  top-flange stress  z[mm]  FE syy[MPa]  beam[MPa]  diff[percent]   (rows with 200 <= z <= 800 mm: 180)
+                     201.7     -44.029    -43.640    0.890
+                     398.3     -26.051    -25.828    0.861
+                     598.3     -11.571    -11.475    0.835
+                     798.3      -2.541     -2.521    0.816
+  stress over all rows: max |diff| 0.890 %, mean diff +0.062 %; mean |sxx|/|syy| 0.004, mean |szz|/|syy| 0.000
+
+baseline summary: fine-mesh tip vs idealised beam +0.066 % (3 %); max stress diff 0.890 % (5 %); mesh tip -0.007 %, mesh mean stress +0.001 % (2 %); mean stress vs beam +0.060 % -> PASS
+====================================================================================================
+design opt204 [('bc', 18.511), ('n', 2), ('tcr', 1.0), ('tct', 1.0), ('tw', 0.5), ('xc', 0.2)]
+beam tip deflection: design section 26.6789 mm, idealised shell section 25.4668 mm (ratio 0.9546)
+
+mesh nz 150, nxf 4, nyw 4: FE tip deflection 25.5336 mm, tip ux 0.000e+00 mm
+  deflection  z[mm]  FE uy[mm]  beam(ideal)  diff[percent]
+              200.0     1.6628      1.6104    3.254
+              400.0     5.9136      5.8257    1.509
+              600.0    11.8275     11.7262    0.864
+              800.0    18.5689     18.4753    0.507
+             1000.0    25.5336     25.4668    0.262
+  top-flange stress  z[mm]  FE syy[MPa]  beam[MPa]  diff[percent]   (rows with 200 <= z <= 800 mm: 90)
+                     203.3     -70.843    -70.829    0.020
+                     396.7     -41.185    -41.174    0.025
+                     596.7     -17.838    -17.832    0.038
+                     796.7      -3.861     -3.857    0.091
+  stress over all rows: max |diff| 0.558 %, mean diff +0.058 %; mean |sxx|/|syy| 0.007, mean |szz|/|syy| 0.000
+
+mesh nz 300, nxf 6, nyw 6: FE tip deflection 25.5356 mm, tip ux 0.000e+00 mm
+  deflection  z[mm]  FE uy[mm]  beam(ideal)  diff[percent]
+              200.0     1.6630      1.6104    3.269
+              400.0     5.9142      5.8257    1.519
+              600.0    11.8285     11.7262    0.873
+              800.0    18.5704     18.4753    0.515
+             1000.0    25.5356     25.4668    0.270
+  top-flange stress  z[mm]  FE syy[MPa]  beam[MPa]  diff[percent]   (rows with 200 <= z <= 800 mm: 180)
+                     201.7     -71.124    -71.110    0.019
+                     398.3     -40.956    -40.946    0.024
+                     598.3     -17.680    -17.674    0.035
+                     798.3      -3.787     -3.784    0.078
+  stress over all rows: max |diff| 0.691 %, mean diff +0.053 %; mean |sxx|/|syy| 0.006, mean |szz|/|syy| 0.000
+
+opt204 summary: fine-mesh tip vs idealised beam +0.270 % (3 %); max stress diff 0.691 % (5 %); mesh tip -0.008 %, mesh mean stress +0.002 % (2 %); mean stress vs beam +0.047 % -> PASS
+====================================================================================================
+design gauge242 [('bc', 9.039), ('n', 2), ('tcr', 3.39), ('tct', 1.5), ('tw', 0.8), ('xc', 0.2)]
+beam tip deflection: design section 20.9303 mm, idealised shell section 20.1102 mm (ratio 0.9608)
+
+mesh nz 150, nxf 4, nyw 4: FE tip deflection 20.1618 mm, tip ux 0.000e+00 mm
+  deflection  z[mm]  FE uy[mm]  beam(ideal)  diff[percent]
+              200.0     1.2045      1.1685    3.076
+              400.0     4.4073      4.3471    1.383
+              600.0     9.0397      8.9693    0.785
+              800.0    14.4750     14.4079    0.466
+             1000.0    20.1618     20.1102    0.257
+  top-flange stress  z[mm]  FE syy[MPa]  beam[MPa]  diff[percent]   (rows with 200 <= z <= 800 mm: 90)
+                     203.3     -51.277    -51.288   -0.023
+                     396.7     -33.286    -33.292   -0.017
+                     596.7     -16.460    -16.461   -0.006
+                     796.7      -4.174     -4.173    0.027
+  stress over all rows: max |diff| 0.291 %, mean diff +0.005 %; mean |sxx|/|syy| 0.003, mean |szz|/|syy| 0.000
+
+mesh nz 300, nxf 6, nyw 6: FE tip deflection 20.1624 mm, tip ux 0.000e+00 mm
+  deflection  z[mm]  FE uy[mm]  beam(ideal)  diff[percent]
+              200.0     1.2045      1.1685    3.081
+              400.0     4.4074      4.3471    1.386
+              600.0     9.0400      8.9693    0.788
+              800.0    14.4754     14.4079    0.468
+             1000.0    20.1624     20.1102    0.260
+  top-flange stress  z[mm]  FE syy[MPa]  beam[MPa]  diff[percent]   (rows with 200 <= z <= 800 mm: 180)
+                     201.7     -51.434    -51.446   -0.024
+                     398.3     -33.135    -33.141   -0.019
+                     598.3     -16.333    -16.335   -0.010
+                     798.3      -4.100     -4.100    0.012
+  stress over all rows: max |diff| 0.496 %, mean diff +0.000 %; mean |sxx|/|syy| 0.003, mean |szz|/|syy| 0.000
+
+gauge242 summary: fine-mesh tip vs idealised beam +0.260 % (3 %); max stress diff 0.496 % (5 %); mesh tip -0.003 %, mesh mean stress +0.003 % (2 %); mean stress vs beam -0.005 % -> PASS
+
+RESULT S1 (static): PASS

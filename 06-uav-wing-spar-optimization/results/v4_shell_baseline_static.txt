@@ -1,0 +1,33 @@
+beam tip deflection: design section 17.5082 mm, idealised shell section 16.0081 mm (idealised / design = 0.9143)
+
+mesh nz 150, nxf 4, nyw 4: FE tip deflection 16.0175 mm, tip lateral displacement ux 0.000e+00 mm
+   z[mm]   FE uy[mm]  beam(ideal)  FE/beam-1[%]
+   200.0      0.9970      0.9846       1.269
+   400.0      3.6158      3.5958       0.556
+   600.0      7.3189      7.2972       0.298
+   800.0     11.5863     11.5683       0.155
+  1000.0     16.0175     16.0081       0.059
+
+raw stress block (first rows of the .dat file, format inspection):
+   stresses (elem, integ.pnt.,sxx,syy,szz,sxy,sxz,syz) for set FTOP and time  0.1000000E+01
+  
+         601   1 -8.543671E+00 -6.761453E+01 -8.534277E-01  7.182280E+00  3.807449E-01 -7.008456E-01 _shell_0000000601   
+         601   2  3.608704E+00 -5.850308E+01  9.917305E-01 -3.129240E+00 -1.362262E-01  4.240311E-01 _shell_0000000601   
+         601   3 -6.615200E+00 -6.338857E+01  6.601588E-01  3.748654E+00  9.556084E-03 -3.407452E-01 _shell_0000000601   
+         601   4  1.668429E+00 -6.379808E+01 -9.549913E-02 -1.486753E+00 -1.326267E-01  2.735402E-01 _shell_0000000601   
+         601   5 -8.501944E+00 -6.769577E+01 -7.041338E-01  7.284777E+00 -3.239116E-01  9.940219E-01 _shell_0000000601   
+         601   6  3.718908E+00 -6.001715E+01  1.134288E+00 -3.028265E+00  3.313468E-01  2.899838E-01 _shell_0000000601   
+         601   7 -6.423212E+00 -6.322916E+01  9.560707E-01  3.961628E+00 -9.470898E-03  3.725751E-01 _shell_0000000601   
+         601   8  1.881656E+00 -6.517298E+01  1.927242E-01 -1.289046E+00  3.432751E-01  2.908189E-01 _shell_0000000601   
+
+mesh nz 300, nxf 6, nyw 6: FE tip deflection 16.0186 mm, tip lateral displacement ux 0.000e+00 mm
+   z[mm]   FE uy[mm]  beam(ideal)  FE/beam-1[%]
+   200.0      0.9971      0.9846       1.280
+   400.0      3.6161      3.5958       0.564
+   600.0      7.3195      7.2972       0.306
+   800.0     11.5871     11.5683       0.163
+  1000.0     16.0186     16.0081       0.066
+
+fine-mesh FE tip 16.0186 mm vs idealised beam 16.0081 mm: +0.066 % (criterion 3 %)
+coarse vs fine mesh: -0.007 % (criterion 2 %)
+S1 deflection part: PASS

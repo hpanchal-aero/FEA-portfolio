@@ -1,0 +1,25 @@
+lift 186.39 N (elliptical), lift line at 0.25 c, lift-only root bending moment 79106.4 N mm (q0 L^2 / 3), G 27481 MPa
+self-check: T = 0 for xc = 0.25: ok
+
+design baseline [('bc', 8.0), ('n', 4), ('tcr', 3.0), ('tct', 3.0), ('tw', 2.0), ('xc', 0.3)]
+  T_root +2202.5 N mm (closed form +2202.6, difference -0.0003 %), T_root / lift-only root moment 2.78 %
+  torque at z = 0, 250, 500, 750, 1000 mm: +2202.5, +1376.7, +707.8, +231.7, +0.0 N mm
+  open-section estimate (unphysical if the spar alone carried torsion): J_root 224.03 mm4, tau_root 29.5 MPa, max tau 29.5 MPa at z = 0 mm, tip twist 0.145 rad (8.3 deg)
+
+design opt204 [('bc', 18.511), ('n', 2), ('tcr', 1.0), ('tct', 1.0), ('tw', 0.5), ('xc', 0.2)]
+  T_root -2202.5 N mm (closed form -2202.6, difference -0.0003 %), T_root / lift-only root moment 2.78 %
+  torque at z = 0, 250, 500, 750, 1000 mm: -2202.5, -1376.7, -707.8, -231.7, +0.0 N mm
+  open-section estimate (unphysical if the spar alone carried torsion): J_root 13.69 mm4, tau_root 160.9 MPa, max tau 160.9 MPa at z = 0 mm, tip twist -2.258 rad (-129.4 deg)
+
+design gauge242 [('bc', 9.039), ('n', 2), ('tcr', 3.39), ('tct', 1.5), ('tw', 0.8), ('xc', 0.2)]
+  T_root -2202.5 N mm (closed form -2202.6, difference -0.0003 %), T_root / lift-only root moment 2.78 %
+  torque at z = 0, 250, 500, 750, 1000 mm: -2202.5, -1376.7, -707.8, -231.7, +0.0 N mm
+  open-section estimate (unphysical if the spar alone carried torsion): J_root 239.48 mm4, tau_root 31.2 MPa, max tau 31.2 MPa at z = 0 mm, tip twist -0.239 rad (-13.7 deg)
+
+design relaxed23 [('bc', 8.228), ('n', 1), ('tcr', 3.085), ('tct', 1.0), ('tw', 0.5), ('xc', 0.2)]
+  T_root -2202.5 N mm (closed form -2202.6, difference -0.0003 %), T_root / lift-only root moment 2.78 %
+  torque at z = 0, 250, 500, 750, 1000 mm: -2202.5, -1376.7, -707.8, -231.7, +0.0 N mm
+  open-section estimate (unphysical if the spar alone carried torsion): J_root 162.23 mm4, tau_root 41.9 MPa, max tau 41.9 MPa at z = 0 mm, tip twist -0.446 rad (-25.6 deg)
+
+wrote results/a1_torque_distribution.csv
+RESULT A1: torque reported (not constrained); self-checks ok

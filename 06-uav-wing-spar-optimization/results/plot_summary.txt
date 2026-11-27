@@ -1,0 +1,19 @@
+mass against N (optimizer v2):
+  Al2024T3  251.1 219.3 204.6 207.2 214.7 224.9 236.9 250.2 264.2 279.5 401.6  minimum 204.640 g at N 2
+  Al7075T6  254.9 222.2 206.6 209.0 216.3 226.4 238.3 251.4 265.5 281.0 403.6  minimum 206.643 g at N 2
+  Ti6Al4V   323.9 278.3 261.0 257.5 260.9 268.3 278.1 289.5 302.2 316.4 511.0  minimum 257.527 g at N 3
+elasticity at +5 %:
+  Al2024T3 N 2 (credit 1.0)            tw +0.162  bc +0.424  tcr +0.245  tct +0.245  xc +0.062
+  Al2024T3 relaxed, N 1 (credit 2.3)   tw +0.169  bc +0.514  tcr +0.370  tct +0.120  xc +0.041
+  Al7075T6 N 2 (credit 1.0)            tw +0.162  bc +0.426  tcr +0.247  tct +0.247  xc +0.062
+  Ti6Al4V N 3 (credit 1.0)             tw +0.205  bc +0.415  tcr +0.217  tct +0.217  xc +0.055
+margins at the optimum [stress defl web cap ltb]:
+  Al2024T3  N 2  1.942  1.874  4.962  1.857  1.001
+  Al7075T6  N 2  2.848  1.850  4.871  1.808  1.001
+  Ti6Al4V   N 3  3.788  2.213  7.727  4.284  1.001
+written figures/fig_mass_vs_N.png 119822 bytes
+written figures/fig_constraint_limits.png 195225 bytes
+written figures/fig_ltb_credit.png 96923 bytes
+written figures/fig_sensitivity_elasticity.png 87055 bytes
+written figures/fig_margins_at_optimum.png 104859 bytes
+RESULT: PASS

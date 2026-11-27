@@ -1,0 +1,8 @@
+design baseline ([('bc', 8.0), ('n', 4), ('tcr', 3.0), ('tct', 3.0), ('tw', 2.0), ('xc', 0.3)]), solid mesh nz 100, nxo 2, nt 1, nyw 4
+nodes 10373, elements 1400 (CAPB 500, CAPT 500, WEB 400)
+clamped root nodes 73; rib stations z = 200, 400, 600, 800, 1000 mm; laterally restrained nodes 365
+applied lift 186.390844 N (target 186.390000), error 0.00045 %
+element volumes: min 4.4745e+01 mm3, all positive: yes
+solid mass from the element list 249.9747 g, analytic trimmed-section mass 249.9952 g, difference -0.00821 %
+edge-length ratio (longest/shortest edge): max 6.667, mean 5.953
+wrote simulation/v4_solid/baseline_solid_nz100.inp

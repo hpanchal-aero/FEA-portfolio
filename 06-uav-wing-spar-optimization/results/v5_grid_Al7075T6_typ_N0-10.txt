@@ -1,0 +1,18 @@
+material Al7075T6, basis typ: 392040 designs in 53.6 s (2.19 ms each, 16 cores)
+valid 392040, unverified 146487, feasible 209657 (53.48 %)
+best feasible mass 211.662 g (spar 120.066, ribs 91.596): tw 0.50 bc 16 tcr 1.0 tct 1.0 xc 0.20 N 3
+  tip deflection 30.760 mm, max von Mises 133.41 MPa, margins [2.513 1.625 4.841 2.147 1.102], binding ltb
+best feasible mass by rib count:
+  N  0:  262.296 g (spar  223.729, ribs  38.567) defl 13.483 ltb margin 1.072
+  N  1:  225.525 g (spar  169.604, ribs  55.922) defl 17.742 ltb margin 1.021
+  N  2:  213.068 g (spar  139.362, ribs  73.705) defl 25.467 ltb margin 1.225
+  N  3:  211.662 g (spar  120.066, ribs  91.596) defl 30.760 ltb margin 1.102
+  N  4:  219.454 g (spar  109.924, ribs 109.530) defl 34.438 ltb margin 1.140
+  N  5:  226.993 g (spar   99.508, ribs 127.485) defl 39.189 ltb margin 1.029
+  N  6:  244.960 g (spar   99.508, ribs 145.452) defl 39.189 ltb margin 1.381
+  N  7:  252.284 g (spar   88.858, ribs 163.427) defl 45.537 ltb margin 1.047
+  N  8:  269.956 g (spar   88.550, ribs 181.407) defl 43.220 ltb margin 1.063
+  N  9:  287.940 g (spar   88.550, ribs 199.390) defl 43.220 ltb margin 1.288
+  N 10:  429.987 g (spar  212.611, ribs 217.376) defl 14.519 ltb margin 17.000
+binding constraint among the feasible designs: stress 6, deflection 136813, web 212, cap 3776, ltb 68850
+saved results/v5_grid_Al7075T6_typ_N0-10.npz (16529896 bytes)

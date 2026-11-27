@@ -1,0 +1,30 @@
+design relaxed23 [('bc', 8.228), ('n', 1), ('tcr', 3.085), ('tct', 1.0), ('tw', 0.5), ('xc', 0.2)]
+beam factors (raw): web 9.3186, cap 164.9783, LTB 0.6523 (ltb_domain True, flags []); tc/bc 0.37494; ltb margin with credit 2.3: 1.0003 (evaluator credit in this process 1)
+
+mesh nz 150, nxf 4, nyw 4: static FE tip 25.6166 mm, beam (idealised section) 25.5165 mm, diff +0.392 %
+  static-block check: cosine 1.000000, norm ratio 1.000000 (301 nodes)
+  mode  lambda   m_junction  m_web  m_tip  z(max |u|)  type
+     1   1.6538      0.998   0.699  0.072      270.0   LTB
+     2   2.3343      1.000   0.745  0.069      363.3   LTB
+     3   3.7381      0.995   0.724  0.103      686.7   LTB
+     4   5.1671      0.993   0.660  0.127      676.7   LTB
+     5   6.8309      0.990   0.608  0.149      676.7   LTB
+     6   8.6332      0.991   0.628  0.146      706.7   LTB
+  lambda_1 1.6538; lowest LTB-type mode 1.6538
+
+mesh nz 300, nxf 6, nyw 6: static FE tip 25.6169 mm, beam (idealised section) 25.5165 mm, diff +0.393 %
+  static-block check: cosine 1.000000, norm ratio 1.000000 (601 nodes)
+  mode  lambda   m_junction  m_web  m_tip  z(max |u|)  type
+     1   1.6472      0.998   0.698  0.072      268.3   LTB
+     2   2.3226      1.000   0.743  0.068      365.0   LTB
+     3   3.7246      0.995   0.724  0.103      685.0   LTB
+     4   5.1518      0.993   0.659  0.127      676.7   LTB
+     5   6.8113      0.991   0.607  0.149      675.0   LTB
+     6   8.2411      0.257   0.721  0.039       21.7   local
+  lambda_1 1.6472; lowest LTB-type mode 1.6472
+
+summary: fine-mesh lambda_1 1.6472 against the requirement 1.5 -> ok; mesh difference +0.400 % -> ok
+FE lambda_1 / raw beam LTB factor 2.525 (credit used in the study 2.3; headroom +9.8 %)
+lowest LTB-type FE mode / raw beam LTB factor 2.525
+
+RESULT relaxed-optimum shell check: PASS

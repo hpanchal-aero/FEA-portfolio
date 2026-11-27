@@ -1,0 +1,35 @@
+====================================================================================================
+design baseline [('bc', 8.0), ('n', 4), ('tcr', 3.0), ('tct', 3.0), ('tw', 2.0), ('xc', 0.3)]
+beam tip deflection: real section 17.5082 mm, idealised section 16.0081 mm (ratio 0.9143); shell tip (fine mesh) 16.0186 mm
+
+mesh nz 100, nxo 2, nt 1, nyw 4: nodes 10373, solid tip deflection 17.4822 mm, tip ux 0.000e+00 mm
+  deflection  z[mm]  FE uy[mm]  beam(real)  diff[percent]
+              200.0     1.0812      1.0745    0.625
+              400.0     3.9348      3.9272    0.192
+              600.0     7.9766      7.9748    0.023
+              800.0    12.6388     12.6485   -0.077
+             1000.0    17.4822     17.5082   -0.148
+  cap stress rows (200 <= z <= 800 mm: 60 rows)   z[mm]  mean|szz FE| / mean|beam|  elements
+                                      205.0         1.0053             10
+                                      395.0         1.0052             10
+                                      595.0         1.0052             10
+                                      795.0         1.0051             10
+  row ratio: min 1.0001, max 1.0055, mean 1.0007; element level: max |diff| 1.00 %, mean diff +0.07 %, sign agreement 100.0 %
+
+mesh nz 200, nxo 4, nt 2, nyw 8: nodes 53191, solid tip deflection 17.4987 mm, tip ux 0.000e+00 mm
+  deflection  z[mm]  FE uy[mm]  beam(real)  diff[percent]
+              200.0     1.0834      1.0745    0.830
+              400.0     3.9399      3.9272    0.324
+              600.0     7.9853      7.9748    0.132
+              800.0    12.6513     12.6485    0.022
+             1000.0    17.4987     17.5082   -0.055
+  cap stress rows (200 <= z <= 800 mm: 120 rows)   z[mm]  mean|szz FE| / mean|beam|  elements
+                                      202.5         1.0063             36
+                                      397.5         1.0063             36
+                                      597.5         1.0062             36
+                                      797.5         1.0060             36
+  row ratio: min 0.9987, max 1.0064, mean 1.0003; element level: max |diff| 1.65 %, mean diff +0.04 %, sign agreement 100.0 %
+
+baseline summary: (a) tip vs beam(real) -0.055 % (3 %); (b) tip vs shell x section ratio -0.120 % (5 %), raw solid/shell 1.0924; (c) max row deviation 0.638 % (5 %); (d) mesh tip -0.094 %, mesh mean row ratio +0.034 % (2 %) -> PASS
+
+RESULT S3 (solid): PASS

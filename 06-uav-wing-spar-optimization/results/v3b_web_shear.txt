@@ -1,0 +1,10 @@
+ a[mm]   ny    FE tau_cr      formula FE/f-1[%]   mesh[%] 
+   200    6     258.6632     261.0032    -0.897       nan 
+   200   12     257.8558     261.0032    -1.206     0.313 ok
+   100    6     274.4403     273.9574     0.176       nan 
+   100   12     273.5801     273.9574    -0.138     0.314 ok
+    40    6     352.0994     364.6368    -3.438       nan 
+    40   12     349.9855     364.6368    -4.018     0.604 ok
+
+criteria: finer mesh within 5 %% of the formula; ny 6 vs ny 12 within 2 %%
+RESULT: PASS

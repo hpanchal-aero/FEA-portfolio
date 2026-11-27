@@ -1,0 +1,18 @@
+material Al2024T3, basis typ: 392040 designs in 49.8 s (2.03 ms each, 16 cores)
+valid 392040, unverified 146487, feasible 210380 (53.66 %)
+best feasible mass 210.380 g (spar 118.784, ribs 91.596): tw 0.50 bc 16 tcr 1.0 tct 1.0 xc 0.20 N 3
+  tip deflection 30.181 mm, max von Mises 133.45 MPa, margins [1.723 1.657 4.935 2.188 1.123], binding ltb
+best feasible mass by rib count:
+  N  0:  259.907 g (spar  221.341, ribs  38.567) defl 13.231 ltb margin 1.093
+  N  1:  220.901 g (spar  164.979, ribs  55.922) defl 18.876 ltb margin 1.018
+  N  2:  211.580 g (spar  137.874, ribs  73.705) defl 24.989 ltb margin 1.249
+  N  3:  210.380 g (spar  118.784, ribs  91.596) defl 30.181 ltb margin 1.123
+  N  4:  218.280 g (spar  108.751, ribs 109.530) defl 33.788 ltb margin 1.162
+  N  5:  225.930 g (spar   98.446, ribs 127.485) defl 38.448 ltb margin 1.049
+  N  6:  243.898 g (spar   98.446, ribs 145.452) defl 38.448 ltb margin 1.408
+  N  7:  251.336 g (spar   87.909, ribs 163.427) defl 44.676 ltb margin 1.068
+  N  8:  269.011 g (spar   87.604, ribs 181.407) defl 42.401 ltb margin 1.083
+  N  9:  286.994 g (spar   87.604, ribs 199.390) defl 42.401 ltb margin 1.313
+  N 10:  427.717 g (spar  210.341, ribs 217.376) defl 14.247 ltb margin 17.325
+binding constraint among the feasible designs: stress 37946, deflection 102834, web 159, cap 2120, ltb 67321
+saved results/v5_grid_Al2024T3_typ_N0-10.npz (16515977 bytes)

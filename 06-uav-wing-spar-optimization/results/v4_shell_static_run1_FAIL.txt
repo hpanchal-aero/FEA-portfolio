@@ -1,0 +1,16 @@
+====================================================================================================
+design baseline [('bc', 8.0), ('n', 4), ('tcr', 3.0), ('tct', 3.0), ('tw', 2.0), ('xc', 0.3)]
+beam tip deflection: design section 17.5082 mm, idealised shell section 16.0081 mm (ratio 0.9143)
+
+mesh nz 150, nxf 4, nyw 4: FE tip deflection 16.0175 mm, tip ux 0.000e+00 mm
+  deflection  z[mm]  FE uy[mm]  beam(ideal)  diff[%]
+              200.0     0.9970      0.9846    1.269
+              400.0     3.6158      3.5958    0.556
+              600.0     7.3189      7.2972    0.298
+              800.0    11.5863     11.5683    0.155
+             1000.0    16.0175     16.0081    0.059
+Traceback (most recent call last):
+  File "/home/harsh/FEA-portfolio/06-uav-wing-spar-optimization/scripts/run_v4_static.py", line 137, in <module>
+    print("  top-flange stress  z[mm]  FE syy[MPa]  beam[MPa]  diff[%]   (rows with %g <= z <= %g mm: %d)" % (ZMIN, ZMAX, len(rows)))
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+ValueError: unsupported format character ']' (0x5d) at index 58

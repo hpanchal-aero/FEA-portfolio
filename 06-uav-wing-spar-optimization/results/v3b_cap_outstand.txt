@@ -1,0 +1,10 @@
+ a[mm]   ny    FE sig_cr      formula FE/f-1[%]   mesh[%] 
+   200    4     149.0594     309.3490   -51.815       nan 
+   200    8     149.0589     309.3490   -51.815     0.000 FAIL
+   100    4     261.4961     314.4093   -16.829       nan 
+   100    8     261.3324     314.4093   -16.881     0.063 FAIL
+    40    4     290.4091     349.8309   -16.986       nan 
+    40    8     290.1976     349.8309   -17.046     0.073 FAIL
+
+criteria: finer mesh within 5 % of the formula; coarse vs fine within 2 %
+RESULT: FAIL

@@ -1,0 +1,55 @@
+material Al 2024-T3: admissible 210380, stored feasible 210380, rebuilt (m_defl) identical True, rebuilt (defl <= 50) identical True, front size 102
+  grid optimum 210.380 g; front minimum at defl <= 50 mm 210.380 g
+   limit[mm]  mass[g]   defl[mm]  N    tw     bc   tcr   tct    xc  binding   mass vs 50 mm
+     50.0   210.380    30.181   3  0.50   16.0   1.0   1.0  0.20  ltb          +0.0 %
+     40.0   210.380    30.181   3  0.50   16.0   1.0   1.0  0.20  ltb          +0.0 %
+     35.0   210.380    30.181   3  0.50   16.0   1.0   1.0  0.20  ltb          +0.0 %
+     30.0   211.580    24.989   2  0.50   20.0   1.0   1.0  0.20  ltb          +0.6 %
+     25.0   211.580    24.989   2  0.50   20.0   1.0   1.0  0.20  deflection   +0.6 %
+     20.0   220.901    18.876   1  0.50   20.0   1.5   1.0  0.20  ltb          +5.0 %
+     15.0   241.398    14.898   1  0.50   16.0   2.5   1.0  0.25  ltb         +14.7 %
+     12.0   262.427    11.907   0  0.50   14.0   4.0   1.0  0.30  ltb         +24.7 %
+     10.0   307.844     9.988   0  0.75   18.0   3.5   1.0  0.30  deflection  +46.3 %
+      8.0   365.176     7.944   0  0.50   18.0   5.0   1.0  0.30  ltb         +73.6 %
+      7.0   424.586     6.872   0  0.50   20.0   5.0   1.5  0.30  ltb        +101.8 %
+      6.0   545.869     5.989   0  0.75   20.0   5.0   3.5  0.30  deflection +159.5 %
+      5.0   no admissible design
+      4.0   no admissible design
+      3.0   no admissible design
+material Al 7075-T6: admissible 209657, stored feasible 209657, rebuilt (m_defl) identical True, rebuilt (defl <= 50) identical True, front size 103
+  grid optimum 211.662 g; front minimum at defl <= 50 mm 211.662 g
+   limit[mm]  mass[g]   defl[mm]  N    tw     bc   tcr   tct    xc  binding   mass vs 50 mm
+     50.0   211.662    30.760   3  0.50   16.0   1.0   1.0  0.20  ltb          +0.0 %
+     40.0   211.662    30.760   3  0.50   16.0   1.0   1.0  0.20  ltb          +0.0 %
+     35.0   211.662    30.760   3  0.50   16.0   1.0   1.0  0.20  ltb          +0.0 %
+     30.0   213.068    25.467   2  0.50   20.0   1.0   1.0  0.20  ltb          +0.7 %
+     25.0   215.548    23.507   2  0.50   16.0   1.5   1.0  0.20  ltb          +1.8 %
+     20.0   223.306    19.942   2  0.50   12.0   2.5   1.0  0.25  deflection   +5.5 %
+     15.0   244.263    14.813   1  0.50   14.0   3.0   1.0  0.30  ltb         +15.4 %
+     12.0   269.227    11.895   0  0.50   18.0   3.0   1.0  0.25  ltb         +27.2 %
+     10.0   314.056     9.797   0  0.50   16.0   4.5   1.0  0.30  ltb         +48.4 %
+      8.0   373.957     7.820   0  0.50   20.0   4.5   1.0  0.30  ltb         +76.7 %
+      7.0   428.752     7.000   0  0.50   20.0   5.0   1.5  0.30  deflection +102.6 %
+      6.0   565.739     5.986   0  0.50   20.0   5.0   4.0  0.30  deflection +167.3 %
+      5.0   no admissible design
+      4.0   no admissible design
+      3.0   no admissible design
+material Ti-6Al-4V: admissible 224622, stored feasible 224622, rebuilt (m_defl) identical True, rebuilt (defl <= 50) identical True, front size 105
+  grid optimum 262.990 g; front minimum at defl <= 50 mm 262.990 g
+   limit[mm]  mass[g]   defl[mm]  N    tw     bc   tcr   tct    xc  binding   mass vs 50 mm
+     50.0   262.990    19.034   2  0.50   16.0   1.0   1.0  0.20  ltb          +0.0 %
+     40.0   262.990    19.034   2  0.50   16.0   1.0   1.0  0.20  ltb          +0.0 %
+     35.0   262.990    19.034   2  0.50   16.0   1.0   1.0  0.20  ltb          +0.0 %
+     30.0   262.990    19.034   2  0.50   16.0   1.0   1.0  0.20  ltb          +0.0 %
+     25.0   262.990    19.034   2  0.50   16.0   1.0   1.0  0.20  ltb          +0.0 %
+     20.0   262.990    19.034   2  0.50   16.0   1.0   1.0  0.20  ltb          +0.0 %
+     15.0   279.251    14.654   2  0.50   10.0   2.5   1.0  0.25  ltb          +6.2 %
+     12.0   303.552    11.681   1  0.50   10.0   3.5   1.0  0.25  ltb         +15.4 %
+     10.0   334.195     9.807   0  0.50   14.0   3.0   1.0  0.40  ltb         +27.1 %
+      8.0   369.882     7.987   0  0.50   16.0   3.0   1.0  0.30  deflection  +40.6 %
+      7.0   425.059     6.995   0  0.50   14.0   4.5   1.0  0.35  deflection  +61.6 %
+      6.0   472.880     5.980   0  0.50   16.0   4.5   1.0  0.30  deflection  +79.8 %
+      5.0   559.027     4.912   0  0.50   18.0   5.0   1.0  0.30  ltb        +112.6 %
+      4.0   719.049     3.968   0  0.75   20.0   5.0   2.0  0.30  ltb        +173.4 %
+      3.0  1087.899     2.969   0  2.25   20.0   5.0   5.0  0.30  ltb        +313.7 %
+SELF-CHECK: PASS

@@ -1,0 +1,16 @@
+group,limit_changed,method,mass_g,baseline_g,dmass_pct
+deflection limit,tip deflection <= 30 mm (baseline 50 mm),grid,211.580,210.380,0.570
+deflection limit,tip deflection <= 20 mm (baseline 50 mm),grid,220.901,210.380,5.001
+deflection limit,tip deflection <= 15 mm (baseline 50 mm),grid,241.398,210.380,14.744
+deflection limit,tip deflection <= 12 mm (baseline 50 mm),grid,262.427,210.380,24.740
+deflection limit,tip deflection <= 10 mm (baseline 50 mm),grid,307.844,210.380,46.328
+yield basis,Al2024T3 minimum instead of typical yield,grid,210.380,210.380,0.000
+yield basis,Al7075T6 minimum instead of typical yield,grid,211.662,211.662,0.000
+minimum gauge,web >= 0.8 mm (baseline 0.5 / 1.0),DE,223.588,204.640,9.259
+minimum gauge,caps >= 1.5 mm (baseline 0.5 / 1.0),DE,225.747,204.640,10.314
+minimum gauge,web >= 0.8 and caps >= 1.5 mm (baseline 0.5 / 1.0),DE,242.524,204.640,18.513
+LTB credit,K = 1.5 (baseline 1.0),grid,194.546,210.380,-7.526
+LTB credit,K = 2.0 (baseline 1.0),grid,188.024,210.380,-10.626
+LTB credit,K = 2.3 (baseline 1.0),grid,182.160,210.380,-13.414
+LTB credit,K = 2.5 (baseline 1.0),grid,182.160,210.380,-13.414
+LTB credit,K = 2.3 (baseline 1.0),DE,179.136,204.640,-12.463

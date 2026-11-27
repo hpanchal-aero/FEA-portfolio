@@ -1,0 +1,42 @@
+design relaxed23, Al2024T3, LTB credit 2.3: [('bc', 8.228), ('n_ribs', 1), ('tcr', 3.085), ('tct', 1.0), ('tw', 0.5), ('xc', 0.2)]
+central: mass 179.127 g (spar 123.205, ribs 55.922), margins {'stress': 2.2948, 'deflection': 1.904, 'web': 6.2124, 'cap': 109.9856, 'ltb': 1.0003}, binding ltb, feasible True, unverified False
+
+variable tw = 0.5 (study bounds 0.5 to 3)
+  step       value   mass[g]  dmass[%] elastic. min margin  binding    status
+    -10%    0.4500  outside the study bounds: not evaluated
+     -5%    0.4750  outside the study bounds: not evaluated
+  +5%       0.5250   180.637    +0.843   +0.169     1.0014  ltb        feasible
+  +10%      0.5500   182.148    +1.687   +0.169     1.0025  ltb        feasible
+
+variable bc = 8.228 (study bounds 6 to 20)
+  step       value   mass[g]  dmass[%] elastic. min margin  binding    status
+  -10%      7.4052   169.903    -5.149   +0.515     0.7919  ltb        INFEASIBLE (unverified domain)
+  -5%       7.8166   174.518    -2.573   +0.515     0.8929  ltb        INFEASIBLE (unverified domain)
+  +5%       8.6394   183.728    +2.569   +0.514     1.1141  ltb        feasible
+  +10%      9.0508   188.323    +5.134   +0.513     1.2346  ltb        feasible
+
+variable tcr = 3.085 (study bounds 1 to 5)
+  step       value   mass[g]  dmass[%] elastic. min margin  binding    status
+  -10%      2.7765   172.499    -3.700   +0.370     0.8281  ltb        INFEASIBLE
+  -5%       2.9307   175.813    -1.850   +0.370     0.9124  ltb        INFEASIBLE
+  +5%       3.2393   182.440    +1.850   +0.370     1.0915  ltb        INFEASIBLE (unverified domain)
+  +10%      3.3935   185.754    +3.700   +0.370     1.1861  ltb        INFEASIBLE (unverified domain)
+
+variable tct = 1 (study bounds 1 to 5)
+  step       value   mass[g]  dmass[%] elastic. min margin  binding    status
+    -10%    0.9000  outside the study bounds: not evaluated
+     -5%    0.9500  outside the study bounds: not evaluated
+  +5%       1.0500   180.201    +0.600   +0.120     1.0006  ltb        feasible
+  +10%      1.1000   181.275    +1.199   +0.120     1.0009  ltb        feasible
+
+variable xc = 0.2 (study bounds 0.2 to 0.4)
+  step       value   mass[g]  dmass[%] elastic. min margin  binding    status
+    -10%    0.1800  outside the study bounds: not evaluated
+     -5%    0.1900  outside the study bounds: not evaluated
+  +5%       0.2100   179.490    +0.203   +0.041     1.0010  ltb        feasible
+  +10%      0.2200   179.807    +0.380   +0.038     1.0016  ltb        feasible
+
+variable n_ribs = 1 (study range 0 to 10)
+  step       value   mass[g]  dmass[%] elastic. min margin  binding    status
+  -1             0   161.772    -9.689      n/a     0.4895  ltb        INFEASIBLE
+  +1             2   196.910    +9.928      n/a     1.5522  ltb        feasible

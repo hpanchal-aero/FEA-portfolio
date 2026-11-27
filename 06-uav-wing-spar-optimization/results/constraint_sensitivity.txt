@@ -1,0 +1,23 @@
+Sensitivity of the optimum mass to the constraint limits (Al2024T3 unless stated; typical yield unless stated)
+group             limit changed                                  meth.    mass[g]    base[g]  dmass[%]
+deflection limit  tip deflection <= 30 mm (baseline 50 mm)       grid     211.580    210.380     +0.57
+deflection limit  tip deflection <= 20 mm (baseline 50 mm)       grid     220.901    210.380     +5.00
+deflection limit  tip deflection <= 15 mm (baseline 50 mm)       grid     241.398    210.380    +14.74
+deflection limit  tip deflection <= 12 mm (baseline 50 mm)       grid     262.427    210.380    +24.74
+deflection limit  tip deflection <= 10 mm (baseline 50 mm)       grid     307.844    210.380    +46.33
+yield basis       Al2024T3 minimum instead of typical yield      grid     210.380    210.380     +0.00
+yield basis       Al7075T6 minimum instead of typical yield      grid     211.662    211.662     +0.00
+minimum gauge     web >= 0.8 mm (baseline 0.5 / 1.0)             DE       223.588    204.640     +9.26
+minimum gauge     caps >= 1.5 mm (baseline 0.5 / 1.0)            DE       225.747    204.640    +10.31
+minimum gauge     web >= 0.8 and caps >= 1.5 mm (baseline 0.5 / 1.0) DE       242.524    204.640    +18.51
+LTB credit        K = 1.5 (baseline 1.0)                         grid     194.546    210.380     -7.53
+LTB credit        K = 2.0 (baseline 1.0)                         grid     188.024    210.380    -10.63
+LTB credit        K = 2.3 (baseline 1.0)                         grid     182.160    210.380    -13.41
+LTB credit        K = 2.5 (baseline 1.0)                         grid     182.160    210.380    -13.41
+LTB credit        K = 2.3 (baseline 1.0)                         DE       179.136    204.640    -12.46
+Baselines: grid 210.380 g, DE 204.640 g; rows are compared only against the baseline of their own method.
+Footnote: LTB-credit rows include designs outside the verified D10 domain (146,487 of 392,040 grid designs unverified); model sensitivities, not verified designs.
+check: grid baseline Al2024T3 typical = 210.380 g    ok
+check: DE baseline Al2024T3 = 204.640 g              ok
+check: Pareto limit 50 mm = grid baseline            ok
+RESULT: PASS

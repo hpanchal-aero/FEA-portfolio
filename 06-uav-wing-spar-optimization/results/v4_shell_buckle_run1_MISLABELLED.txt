@@ -1,0 +1,77 @@
+====================================================================================================
+design baseline [('bc', 8.0), ('n', 4), ('tcr', 3.0), ('tct', 3.0), ('tw', 2.0), ('xc', 0.3)]
+beam factors at limit load: web 491.4395, cap 335.6864, LTB 2.2118 (ltb_domain True, flags [])
+
+mesh nz 150, nxf 4, nyw 4: nodes 5725
+  mode  lambda   m_junction  m_web  m_tip  z(max |u|)  type
+     1   5.4519      0.000   0.000  1.000     1000.0   local
+     2   8.6378      0.997   0.627  0.094      113.3   LTB
+     3  11.3045      0.996   0.647  0.100      300.0   LTB
+     4  14.5898      0.996   0.642  0.102      326.7   LTB
+     5  18.5343      0.995   0.678  0.104      486.7   LTB
+     6  21.7344      0.995   0.658  0.110      493.3   LTB
+  lambda_1 5.4519 (beam min factor 2.2118: ratio 2.465); lowest LTB-type mode 8.6378 (ratio to beam LTB 3.905)
+
+mesh nz 300, nxf 6, nyw 6: nodes 16837
+  mode  lambda   m_junction  m_web  m_tip  z(max |u|)  type
+     1   5.4431      0.000   0.000  1.000     1000.0   local
+     2   8.6201      0.996   0.627  0.093      115.0   LTB
+     3  11.2799      0.996   0.647  0.100      301.7   LTB
+     4  14.5567      0.996   0.642  0.101      325.0   LTB
+     5  18.4922      0.995   0.678  0.103      485.0   LTB
+     6  21.6769      0.995   0.658  0.110      495.0   LTB
+  lambda_1 5.4431 (beam min factor 2.2118: ratio 2.461); lowest LTB-type mode 8.6201 (ratio to beam LTB 3.897)
+
+baseline summary: (i) fine lambda_1/beam min 2.461 -> ok; (ii) lowest LTB mode/beam LTB 3.897 -> ok; (iii) mesh +0.160 % -> ok; PASS
+====================================================================================================
+design opt204 [('bc', 18.511), ('n', 2), ('tcr', 1.0), ('tct', 1.0), ('tw', 0.5), ('xc', 0.2)]
+beam factors at limit load: web 7.4433, cap 2.7850, LTB 1.5007 (ltb_domain True, flags [])
+
+mesh nz 150, nxf 4, nyw 4: nodes 5725
+  mode  lambda   m_junction  m_web  m_tip  z(max |u|)  type
+     1   3.5627      0.000   0.000  1.000     1000.0   local
+     2   3.9242      0.017   0.502  1.000       16.7   local
+     3   4.1444      0.005   0.512  1.000       36.7   local
+     4   4.3919      0.009   0.494  1.000       53.3   local
+     5   4.5942      0.009   0.500  1.000      103.3   local
+     6   4.8365      0.011   0.494  1.000      120.0   local
+  lambda_1 3.5627 (beam min factor 1.5007: ratio 2.374); lowest LTB-type mode none in the first 6 modes
+
+mesh nz 300, nxf 6, nyw 6: nodes 16837
+  mode  lambda   m_junction  m_web  m_tip  z(max |u|)  type
+     1   3.5382      0.000   0.000  1.000     1000.0   local
+     2   3.8959      0.016   0.494  1.000       18.3   local
+     3   4.1109      0.005   0.514  1.000       36.7   local
+     4   4.3526      0.009   0.499  1.000       53.3   local
+     5   4.5473      0.009   0.496  1.000      103.3   local
+     6   4.7693      0.010   0.489  1.000      118.3   local
+  lambda_1 3.5382 (beam min factor 1.5007: ratio 2.358); lowest LTB-type mode none in the first 6 modes
+
+opt204 summary: (i) fine lambda_1/beam min 2.358 -> ok; (ii) lowest LTB mode/beam LTB n/a -> ok; (iii) mesh +0.694 % -> ok; PASS
+====================================================================================================
+design gauge242 [('bc', 9.039), ('n', 2), ('tcr', 3.39), ('tct', 1.5), ('tw', 0.8), ('xc', 0.2)]
+beam factors at limit load: web 39.2099, cap 217.7444, LTB 1.5012 (ltb_domain False, flags [])
+
+mesh nz 150, nxf 4, nyw 4: nodes 5725
+  mode  lambda   m_junction  m_web  m_tip  z(max |u|)  type
+     1   3.5043      0.000   0.000  1.000     1000.0   local
+     2   5.4343      0.997   0.650  0.088      186.7   LTB
+     3   7.6360      0.995   0.680  0.109      473.3   LTB
+     4  10.0550      0.993   0.652  0.119      493.3   LTB
+     5  12.4716      0.995   0.672  0.111      530.0   LTB
+     6  15.3310      0.997   0.713  0.095      563.3   LTB
+  lambda_1 3.5043 (beam min factor 1.5012: ratio 2.334); lowest LTB-type mode 5.4343 (ratio to beam LTB 3.620)
+
+mesh nz 300, nxf 6, nyw 6: nodes 16837
+  mode  lambda   m_junction  m_web  m_tip  z(max |u|)  type
+     1   3.4927      0.000   0.000  1.000     1000.0   local
+     2   5.4143      0.997   0.650  0.088      188.3   LTB
+     3   7.6099      0.995   0.680  0.108      473.3   LTB
+     4  10.0260      0.994   0.651  0.119      491.7   LTB
+     5  12.4350      0.995   0.671  0.111      530.0   LTB
+     6  15.2968      0.997   0.712  0.094      563.3   LTB
+  lambda_1 3.4927 (beam min factor 1.5012: ratio 2.327); lowest LTB-type mode 5.4143 (ratio to beam LTB 3.607)
+
+gauge242 summary: (i) fine lambda_1/beam min 2.327 -> ok; (ii) lowest LTB mode/beam LTB 3.607 -> ok; (iii) mesh +0.333 % -> ok; PASS
+
+RESULT S2 (buckling): PASS

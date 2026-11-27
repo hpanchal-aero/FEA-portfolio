@@ -1,0 +1,19 @@
+(a) area fraction analytic vs numeric                                    ok 0.082210 0.082210 rel 1.01e-08
+(b) rib mass N = 4 vs explicit hand sum                                  ok 109.5296 g
+(b) rib mass N = 4 within 5 % of 107 g (Project 03)                      ok 109.53 g (+2.36 %)
+(c) z-convergence deflection / max vm / LTB (401 vs 1601)                ok 1.63e-04 9.90e-05 9.90e-05
+(d) baseline tip deflection within 1 % of 17.5 mm                        ok 17.5052 mm
+(d) baseline spar mass within 1 % of 250 g                               ok 249.995 g
+    info: baseline max von Mises 76.49 MPa with spar weight (preliminary 80.9 MPa is the lift-only root stress), total mass 359.52 g
+    info: baseline margins {'stress': 3.007, 'deflection': 2.856, 'web': 327.626, 'cap': 223.791, 'ltb': 1.475}, binding ltb
+(e) baseline N = 4 feasible, not unverified                              ok 
+(e) N = 2 infeasible with LTB binding                                    ok ltb factor 1.2351
+(e) N = 10 unverified and infeasible, all margins >= 1                   ok min margin 2.856
+(e) geometry failure -> valid False, infeasible                          ok 
+(e) stress margin basis min / typ = sy_min / sy_typ                      ok 0.839362
+(e) Ti with basis min raises ValueError                                  ok 
+(e) binding = smallest margin                                            ok 
+
+info: 0.93 ms per evaluation
+criteria: every check above
+RESULT: PASS

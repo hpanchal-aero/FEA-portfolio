@@ -1,0 +1,16 @@
+material Ti6Al4V, basis typ: 320760 designs in 56.4 s (2.81 ms each, 16 cores)
+valid 320760, unverified 125587, feasible 189451 (59.06 %)
+best feasible mass 262.990 g (spar 189.285, ribs 73.705): tw 0.50 bc 16 tcr 1.0 tct 1.0 xc 0.20 N 2
+  tip deflection 19.034 mm, max von Mises 131.26 MPa, margins [4.47  2.627 7.823 3.429 1.047], binding ltb
+best feasible mass by rib count:
+  N  2:  262.990 g (spar  189.285, ribs  73.705) defl 19.034 ltb margin 1.047
+  N  3:  264.893 g (spar  173.297, ribs  91.596) defl 21.345 ltb margin 1.210
+  N  4:  266.405 g (spar  156.876, ribs 109.530) defl 24.330 ltb margin 1.175
+  N  5:  269.903 g (spar  142.418, ribs 127.485) defl 26.111 ltb margin 1.009
+  N  6:  285.051 g (spar  139.600, ribs 145.452) defl 26.901 ltb margin 1.092
+  N  7:  303.026 g (spar  139.600, ribs 163.427) defl 26.901 ltb margin 1.380
+  N  8:  304.394 g (spar  122.987, ribs 181.407) defl 33.904 ltb margin 1.100
+  N  9:  329.399 g (spar  130.009, ribs 199.390) defl 28.993 ltb margin 1.297
+  N 10:  552.560 g (spar  335.183, ribs 217.376) defl  8.928 ltb margin 27.604
+binding constraint among the feasible designs: stress 0, deflection 135699, web 278, cap 3971, ltb 49503
+saved results/v5_grid_Ti6Al4V_typ.npz (13668847 bytes)

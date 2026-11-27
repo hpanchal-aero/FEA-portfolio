@@ -1,0 +1,12 @@
+ sec     L          FE   0.92 B_hw     M_local   gov.   FE/min  domain  t/b>0.2
+  B1   100   1565999.0   2511919.3   1417294.1  local   1.1049     yes      yes
+  B1   200    715015.3    707961.0   1395424.1    LTB   1.0100     yes      yes
+  B1   400    251625.9    240911.0   1389956.6    LTB   1.0445     yes      yes
+  B2   100    117805.5    115841.8   1451974.4    LTB   1.0170     yes      yes
+  B2   200     43727.0     41830.5   1448709.0    LTB   1.0453     yes      yes
+  B2   400     19666.8     18361.2   1447892.7    LTB   1.0711     yes      yes
+  B3   100   1476053.0   1530478.0 113759961.1    LTB   0.9644      no      yes
+  B3   200    631366.3    616682.1 113504128.3    LTB   1.0238      no      yes
+  B3   400    308669.0    286781.0 113440170.1    LTB   1.0763      no      yes
+
+RESULT (all in-domain cases FE >= min(design LTB, local)): PASS

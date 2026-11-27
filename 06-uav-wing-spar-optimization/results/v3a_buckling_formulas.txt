@@ -1,0 +1,12 @@
+check                                                         value      reference   rel.diff
+shear k, square panel (a = b)                                  9.35           9.35   0.00e+00  ok
+shear k, long panel (a = 1e9 b)                                5.35           5.35   0.00e+00  ok
+shear k symmetric: k(60, 30) vs k(30, 60)                      6.35           6.35   0.00e+00  ok
+shear k, a/b = 2                                               6.35           6.35   0.00e+00  ok
+outstand k, a/b = 2 (textbook 0.706)                          0.706          0.706   0.00e+00  ok
+outstand k, long plate (b/a -> 0)                             0.456          0.456   0.00e+00  ok
+tau_cr web 2 x 30 mm square vs hand formula               2803.7451      2803.7451   0.00e+00  ok
+sigma_cr outstand 3 x 2.5 mm, a = 200 mm vs hand formula      44318.551      44318.551   0.00e+00  ok
+
+criteria: every check within the stated tolerance
+RESULT: PASS

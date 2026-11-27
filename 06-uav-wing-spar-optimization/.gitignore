@@ -1,0 +1,10 @@
+# Project 06: generated or large files, reproducible from the scripts
+__pycache__/
+*.pyc
+nohup.out
+
+# 16.5 MB grid arrays: regenerate with scripts/grid_search.py (about 50 s per material)
+results/*.npz
+
+# solver inputs and outputs: regenerate with scripts/gen_v4_*.py and scripts/run_v4_*.py
+simulation/
