@@ -76,6 +76,11 @@ chkE "cap D5 range -2.04 to +0.63" "-2\.04 % to \+0\.63 %" $SPEC
 chkF "S1 baseline stress max 0.890" "max |diff| 0.890 %" results/v4_shell_static.txt
 chkF "S1 opt204 stress max 0.691" "max |diff| 0.691 %" results/v4_shell_static.txt
 chkF "S1 gauge242 stress max 0.496" "max |diff| 0.496 %" results/v4_shell_static.txt
+chkF "Pareto bound-limited below about 6 mm" "Below about 6 mm every front sits on design-variable bounds" $SPEC
+chkF "Ti data sheet labels neither typical nor minimum" "labels them neither typical nor minimum" $SPEC
+chkF "caption mode factor 3.5627" "3.5627" results/v4_shell_buckle.txt
+chkF "caption mode factor 5.4519" "5.4519" results/v4_shell_buckle.txt
+chkF "static display scale 100 mm" "STATIC_SHOW_MM = 100.0" scripts/plot_v4_pv.py
 
 echo
 echo "audit: $OK ok, $BAD missing"

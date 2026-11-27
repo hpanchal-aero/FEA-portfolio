@@ -80,5 +80,10 @@ OK       cap D5 range -2.04 to +0.63
 OK       S1 baseline stress max 0.890
 OK       S1 opt204 stress max 0.691
 OK       S1 gauge242 stress max 0.496
+OK       Pareto bound-limited below about 6 mm
+OK       Ti data sheet labels neither typical nor minimum
+OK       caption mode factor 3.5627
+OK       caption mode factor 5.4519
+OK       static display scale 100 mm
 
-audit: 76 ok, 0 missing
+audit: 81 ok, 0 missing

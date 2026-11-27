@@ -53,7 +53,7 @@ All three optima share the same character: web 0.5 mm, tip cap 1.0 mm, spar at 2
 | Al 7075-T6 | 2.85 | 1.85 | 4.87 | 1.81 | 1.00 |
 | Ti-6Al-4V | 3.79 | 2.21 | 7.73 | 4.28 | 1.00 |
 
-A margin of 1.0 means exactly at the limit; 1.0 or more is feasible. Titanium is 26 % heavier than aluminium at the optimum (257.5 g against 204.6 g), because the optimizer is stability-limited and stability scales with stiffness against density.
+A margin of 1.0 means exactly at the limit; 1.0 or more is feasible. Titanium is 26 % heavier than aluminium at the optimum (257.5 g against 204.6 g), because the optimizer is stability-limited, not stress-limited (the titanium stress margin at its optimum is 3.79): buckling depends on stiffness, and the specific stiffness E/rho of titanium (25.7 MN m/kg) is no better than that of Al 2024-T3 (26.3 MN m/kg; values from the specification table), so its higher strength is not used and it has no stiffness-per-mass advantage. This is a qualitative reading of the result, not a derivation.
 
 ![Constraint margins at the optimum](figures/fig_margins_at_optimum.png)
 
@@ -96,7 +96,9 @@ The headline mass is therefore conditional on the minimum gauges and on the LTB 
 
 ![Local mass sensitivity](figures/fig_sensitivity_elasticity.png)
 
-![Mass-deflection Pareto front](figures/v5_pareto_mass_deflection.png)
+&
+
+*Grid-optimum mass against the allowed tip deflection (typical yield, minimum gauges). Mass is flat from 50 mm down to about 30 mm for the two aluminium alloys (about 19 mm for titanium), rises steeply below that, and is bound-limited below about 6 mm. Grid values are about 2 to 3 % above the optimizer at the plateau.*
 
 ## Methodology
 
@@ -144,7 +146,7 @@ Each formula was calibrated against CalculiX S8R shell *BUCKLE models of spar se
 
 ![Headline optimum, static deformed shape at limit load](figures/fig3d_opt204_static.png)
 
-*Headline optimum (204.6 g), CalculiX S8R shell model, static deformed shape at limit load (deformation drawn 3.9 times; tip displacement 25.54 mm).*
+*Headline optimum (204.6 g), CalculiX S8R shell model, static deformed shape at limit load (deformation drawn 3.9 times; tip displacement about 25.5 mm).*
 
 ![Headline optimum, first buckling mode](figures/fig3d_opt204_mode1_zoom.png)
 
@@ -162,7 +164,7 @@ The specification plans a separate final stage with a unidirectional carbon/epox
 
 - **Spar-only model.** The skin, which carried nearly all of the bending in the earlier wing study, is not in the load path. The result is for a spar-sized structure with a non-structural cover, not for the complete wing.
 - **One load case.** 10 kg MTOW and n = 3.8 are the author's choices. Static, symmetric, linear elastic, small displacement; no gust, fatigue, post-buckling or geometric nonlinearity.
-- **Typical, not design-allowable, properties.** Yield values are typical (the data sheets mark them "not for design"). An aluminium rerun with specification minimums changes nothing; titanium has no citable minimum and was not rerun.
+- **Typical, not design-allowable, properties.** Yield values are typical: the aluminium data sheets mark them typical and "NOT FOR DESIGN"; the Ti-6Al-4V sheet (attributed to Allvac) labels them neither typical nor minimum. An aluminium rerun with specification minimums changes nothing; titanium has no citable minimum and was not rerun.
 - **Minimum gauges are an assumption.** The headline mass depends on them (+9 to +19 % for the tested alternatives).
 - **Torque path not modelled.** The lift acts at the quarter chord and the spar sits at 20 to 40 % chord. The resulting lift-line torque at the root is 2202.5 N mm, 2.78 % of the lift-only root bending moment (79106.4 N mm), and is reported, not constrained. An open-section torsion estimate for the spar alone is unphysical, because in the real wing the skin torque box carries the torque.
 - **Buckling constraints are closed-form with calibrated knock-downs.** They are valid only inside the tested domain (cap thickness to cap width at most 0.375; unbraced length at least three section depths) and assume a uniform moment. They are conservative against the shell FE (LTB by 2.3 to 2.5 times, local cap by about 1.27 times). The relaxed-LTB result (179.136 g) sits on the edge of the verified domain.
