@@ -1,6 +1,6 @@
 # 06 UAV wing spar mass optimization
 
-**Status:** metal study complete and verified against CalculiX. CFRP stage not yet done. This README is written in parts and is not final until the CFRP stage and the limitations section are added.
+**Status:** metal study complete and verified against CalculiX (Al 2024-T3, Al 7075-T6, Ti-6Al-4V). The CFRP stage is deferred to a later addendum until a verified, cited lamina property source is available; see the CFRP section.
 
 ## Overview
 
@@ -67,7 +67,7 @@ Five predictions were written into the specification before any study run. They 
 |---|---|---|
 | P1 | Deflection, not stress, governs the metal optima | **Missed.** LTB governs every optimum. P1 was written before the LTB constraint was added and was not revised. |
 | P2 | Optimized aluminium spar weighs 80 to 130 g, 30 to 50 % of the baseline spar | **Marginal miss.** 130.9 g and 132.9 g, 52 to 53 % of the baseline. |
-| P3 | Ti-6Al-4V is not lighter than aluminium; CFRP is lightest | Metal half held (Ti is 26 % heavier). **CFRP half pending.** |
+| P3 | Ti-6Al-4V is not lighter than aluminium; CFRP is lightest | Metal half held (Ti is 26 % heavier). **CFRP half not tested (stage deferred, see the CFRP section).** |
 | P4 | Rib count at or near the lower bound | Held: N = 2 (aluminium) and N = 3 (titanium); with N allowed from 0, an interior minimum. |
 | P5 | Changing the aluminium yield basis from typical to minimum changes the optimum by less than 5 % | Held, change 0.000 %. The reason given in the prediction (deflection governs) was wrong; the real reason is that stress does not bind at the optimum, LTB does. |
 
@@ -154,9 +154,9 @@ Each formula was calibrated against CalculiX S8R shell *BUCKLE models of spar se
 
 *Baseline spar (web 2 mm, caps 3 mm), first buckling mode (factor 5.4519), classified lateral-torsional.*
 
-## CFRP stage (not done)
+## CFRP stage (deferred)
 
-The specification plans a separate final stage with a unidirectional carbon/epoxy spar, to complete prediction P3. **No CFRP result exists yet.** The decisions taken for it are: one cited textbook unidirectional lamina property set with no knockdown; a maximum-stress failure check per ply in material axes at limit load with the 1.5 factor; 0 degree unidirectional caps and plus/minus 45 degree web in whole plies of one ply thickness; and lateral-torsional buckling by the existing beam formula with effective sideways-bending and torsion stiffness from the laminates, with the optimum checked by a CalculiX shell *BUCKLE run as for the metals. The property table with its citation is the open item before anything is run.
+The specification plans a separate final stage with a unidirectional carbon/epoxy spar, to complete prediction P3. **It has not been done and no CFRP result exists.** It was deferred deliberately: decision D14 requires one cited textbook lamina property set including all five strengths (Xt, Xc, Yt, Yc, S), and no complete source could be verified (a candidate handbook table could not be retrieved for checking, and a textbook table found gives stiffnesses, density and ply thickness but no strengths). No values were taken from memory. The decisions already taken are kept for a later addendum: one cited lamina set with no knock-down (D14); failure as maximum stress per ply in material axes at limit load with the 1.5 factor (D15); 0 degree unidirectional caps and plus/minus 45 degree web in whole plies (D16); lateral-torsional buckling from the beam formula with effective laminate stiffness, checked by a CalculiX shell buckling run (D17).
 
 ## Limitations
 
