@@ -1,0 +1,65 @@
+--- constants and formulas in the code (sections 3, 5, 6) ---
+OK       web knock-down constant 14
+OK       cap knock-down slope 0.72
+OK       cap t/b limit 0.2
+OK       web a/hw limit 2.8
+OK       web tw/hw limit 0.1
+OK       web shear coefficient 5.35
+OK       LTB knock-down 0.92
+OK       LTB domain tc/bc 0.375
+OK       LTB domain L/hs 3
+OK       evaluator stations 401
+OK       rib thickness 1.5 mm
+OK       NACA 0012 coefficient 0.2969
+OK       DE restarts 3
+OK       DE population multiplier 40
+OK       DE penalty 1e4
+OK       DE feasibility target 1.0005
+OK       grid size 392,040
+--- results files (sections 8 to 10) ---
+OK       LTB credit K 1.5 grid 194.546
+OK       LTB credit K 2.0 grid 188.024
+OK       LTB credit K 2.3 grid 182.160
+OK       relaxed design cap-width elasticity 0.514
+OK       relaxed design root-cap elasticity 0.370
+OK       relaxed design tip-cap elasticity 0.120
+OK       sensitivity opt204: central LTB margin 1.0005
+OK       sensitivity opt204: cap width -5 % margin 0.8646 (-13.6 %)
+OK       sensitivity opt204: cap width +5 % margin 1.1504 (+15.0 %)
+OK       sensitivity opt204: cap width -5 % mass -2.158 %
+OK       sensitivity opt204: cap width +5 % mass +2.120 %
+OK       sensitivity opt204: root cap +5 % margin 1.0567 (+5.6 %)
+OK       sensitivity opt204: tip cap +5 % margin 1.0013 (+0.1 %)
+OK       sensitivity opt204: cap thickness +5 % mass +1.223 %
+OK       relaxed design tc/bc 0.37494
+OK       torsion constant formula within 0.261 %
+--- numbers taken from the local working log (skipped when absent) ---
+OK       Pareto unconstrained deflections 30.2, 30.8, 19.0
+OK       titanium heavier above 8 mm, lighter below 7 mm
+OK       V1 error criterion 0.05 %
+OK       V1 order band
+OK       V2 reference volume
+OK       V2 reference tip
+OK       V2 tip criterion 0.25 %
+OK       V2 volume criterion 0.05 %
+OK       S1 tip criterion 3 %
+OK       S1 stress criterion 5 %
+OK       S1 mesh criterion 2 %
+OK       S2 FE/beam criterion 0.95
+OK       S2 classification threshold 0.8
+OK       S3 shell criterion impossible by construction
+OK       D10 rescoring range
+OK       blind B3 ratio 0.8873
+OK       blind B1 ratio 0.5736
+OK       web sweep failure -7.5
+OK       cap run 1 failure -17
+OK       LTB first run deficit 8.9 to 11.2 % (FE/formula at L = 100, 200, 300)
+OK       cap deficit 7.2 % per 0.1 of t/b (b = 10 mm)
+OK       first optimizer 4 of 12 trapped
+OK       solid nodes 10373 and 53191
+OK       solid elements 1400 and 8800
+OK       relaxed static tip difference +0.393 %
+OK       relaxed mesh difference +0.400 %
+OK       LTB segment end moment 1000 N mm
+
+audit: 60 ok, 0 missing, 0 skipped
