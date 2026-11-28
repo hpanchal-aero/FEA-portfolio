@@ -1,0 +1,20 @@
+{
+  "name": "A_t2mm_h3_hr1",
+  "variant": "A",
+  "panel_t_mm": 2.0,
+  "h_mm": 3.0,
+  "h_rod_mm": 1.0,
+  "gmsh": "4.15.2",
+  "tetrahedra": 75171,
+  "nodes": 149163,
+  "elements_aluminium": 61687,
+  "elements_steel": 13484,
+  "min_sicn": 0.30085418678610837,
+  "median_sicn": 0.8502688923618159,
+  "min_gamma": 0.20294714710761588,
+  "min_volume_mm3": 0.03085429161773967,
+  "nodes_base": 324,
+  "nodes_rod_mid": 188,
+  "generation_s": 5.008241653442383,
+  "failed_checks": 0
+}
