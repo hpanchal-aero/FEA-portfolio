@@ -1,0 +1,11 @@
+# generated and reproducible from scripts
+simulation/
+mesh/*.msh
+mesh/*.inp
+__pycache__/
+*.pyc
+nohup.out
+results/*.npz
+
+# local working log (not published)
+docs/worklog.md
