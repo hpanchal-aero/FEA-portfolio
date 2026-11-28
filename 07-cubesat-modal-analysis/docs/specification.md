@@ -1,6 +1,6 @@
 # Project 07 Specification: CubeSat Modal Analysis
 
-Status: scope approved 2026-11-28. Geometry dimensions that are not yet fixed (rail cross-section, end-plate thickness, side-panel cutout pattern, tie-rod size and material) are recorded in section 3 when they are chosen at the geometry stage.
+Status: scope and baseline geometry approved 2026-11-28. The side-panel cutout pattern of variant C is recorded in section 4 when it is designed at the geometry stage.
 
 ## 1. Research question and objective
 
@@ -19,6 +19,8 @@ Objective: determine the first 20 natural frequencies, the mode shapes and the e
 | D5 | Total mass | 1.33 kg baseline with 1.0 kg and 2.0 kg sensitivity cases | 2.00 kg only; 1.00 kg only |
 | D6 | Payload mount | A lumped mass at the centre held by four tie rods between the two end plates | Lumped mass tied to the inside of the rails; rigid payload block bonded to the end plates |
 | D7 | Independence | The project is built from scratch; no geometry, files or pipeline are reused from earlier projects | Reusing earlier geometry |
+| D8 | Baseline geometry (variant A) | Four square rails, two notched end plates recessed behind the rail ends, four flush side panels, all bonded into one body (section 3) | Different standoff or end-plate thickness; panels recessed behind the rails |
+| D9 | Tie rods | Four M3 (3 mm) stainless steel rods, 100 mm long, at (+/-35, +/-35) mm | M2 and M4 rods |
 
 Assumptions made by the author (not review decisions):
 
@@ -28,22 +30,39 @@ Assumptions made by the author (not review decisions):
 
 ## 3. Geometry basis
 
-The structure is built to CubeSat Design Specification Rev. 14.1 (CP-CDS-R14.1, February 2022). The model is checked against these numeric rules by script:
+The structure is built to the CubeSat Design Specification Rev. 14.1 (CP-CDS-R14.1, February 2022) and its 1U drawing (CDS-14-001, Rev. 14). Coordinates follow the drawing: the origin is the geometric centre, Z runs along the long axis and the -Z face enters the dispenser first.
 
-| Rule | Requirement | Check |
-|---|---|---|
-| Rail width (2.2.5) | at least 8.5 mm, edge to first protrusion | measured on the model |
-| Rail edge radius (2.2.7) | at least 1 mm | measured on the model |
-| Rail contact (2.2.9) | at least 75 % of rail length in contact with the deployer | measured on the model |
-| Rail end contact, +/-Z (2.2.8) | 6.5 mm x 6.5 mm | measured on the model |
-| Protrusion (2.2.3) | at most 6.5 mm normal to the rail plane | measured on the model |
-| Mass (2.2.10, Table 1) | at most 2.00 kg for 1U | computed from the model |
-| Centre of gravity (2.2.11, Table 2) | within +/-2 cm of the geometric centre on each axis | computed from the model |
-| Material (2.2.12) | aluminium alloy (7075, 6061, 6082, 5005 and 5052 are listed) | by specification |
+### 3.1 Envelope (drawing CDS-14-001)
 
-Not modelled or not checked: surface roughness (below 1.6 um), hard anodizing, and the envelope tolerances in the Appendix B drawings, whose numeric values were not available in the text of the specification.
+- 100.0 mm x 100.0 mm across the rails and 113.5 mm overall in Z. The title block gives the tolerance on one-decimal dimensions as +/-0.1 mm.
+- Rail width at least 8.5 mm (Detail B) and rail end contact at least 6.5 mm x 6.5 mm on the +/-Z faces (Detail A).
+- Standoff dimension "(0.5 - 7.0)" at the +/-Z faces, read here as the recess between the rail end and the body face; the range 0.5 mm to 7.0 mm is treated as allowed. This is an interpretation of the drawing.
 
-Quantities to be fixed at the geometry stage and recorded here: rail cross-section, end-plate thickness, side-panel cutout pattern for variant C, tie-rod diameter and material.
+### 3.2 Baseline geometry (variant A, 2 mm panels)
+
+| Item | Value |
+|---|---|
+| Rails | four square bars, 8.5 mm x 8.5 mm, 113.5 mm long, at the corners (outer faces at +/-50.0 mm); the outer corner long edge of each rail (at x, y = +/-50.0 mm) is rounded to r = 1 mm; the other rail edges are joined to plates and panels and stay sharp |
+| End plates | two, 3 mm thick, 100 mm x 100 mm with the four rail corners (8.5 mm x 8.5 mm) notched out; outer faces at z = +/-53.0 mm, so the standoff is 3.75 mm and the body between the plate outer faces is 106.0 mm |
+| Side panels | four, 83 mm x 100 mm x 2 mm, between adjacent rails and between the end plates (z = +/-50.0 mm), flush with the rail outer faces (zero protrusion) |
+| Joints | rails, end plates and panels are fused into one solid |
+| Tie rods | four, 3 mm diameter, 100 mm long, at (x, y) = (+/-35, +/-35) mm, between the inner faces of the end plates |
+| Payload | lumped mass at the origin, rigidly coupled to the four rods at z = 0 |
+
+### 3.3 CDS rules checked by script
+
+| Rule | Strength | Requirement | Check |
+|---|---|---|---|
+| 2.2.3 | shall | no component on the yellow sides protrudes more than 6.5 mm from the rail plane | measured on the model (0 mm in the baseline) |
+| 2.2.5 | shall | rail width at least 8.5 mm | measured on the model |
+| 2.2.8 | shall | rail end contact at least 6.5 mm x 6.5 mm on the +/-Z faces (waivable under 2.2.8.1) | measured on the model |
+| 2.2.11 | shall | centre of gravity within +/-2 cm of the geometric centre on X, Y and Z (Table 2, 1U) | computed from the model |
+| 2.2.7 | should | rail edges rounded to a radius of at least 1 mm | measured on the model: met on the corner edge, not on the edges of the 3.75 mm standoff stubs |
+| 2.2.9 | should | at least 75 % of the rail length in contact with the dispenser | measured (the rails are continuous, so 100 %) |
+| 2.2.10 | note | typical maximum mass 2.00 kg for 1U (Table 1); larger masses may be accepted per mission | computed from the model |
+| 2.2.12 | should | aluminium alloy structure (7075, 6061, 6082, 5005 and 5052 are typical) | by specification |
+| 2.2.6 | should | surface roughness below 1.6 um | not modelled |
+| 2.2.13 | shall | hard anodizing of external aluminium surfaces that touch the dispenser | not modelled |
 
 ## 4. Architectures
 
@@ -60,12 +79,15 @@ The rails and end plates are identical in every variant; only the side panels ch
 ## 5. Mass and payload model
 
 - The total satellite mass is the structure, the tie rods and the lumped payload mass together: 1.33 kg baseline, with 1.0 kg and 2.0 kg sensitivity cases on variant A (2 mm). The lumped mass is the total minus the structure and rod masses; a case is invalid if that difference is not positive.
-- The baseline 1.33 kg is an assumption, not a CDS limit. The CDS limit for a 1U CubeSat is 2.00 kg.
-- The lumped mass sits at the geometric centre and is rigidly coupled to the four tie rods at mid-height. The rods run between the two end plates.
+- The baseline 1.33 kg is an assumption. CDS Table 1 (Note 2.2.10) gives a typical maximum of 2.00 kg for a 1U CubeSat, and larger masses may be accepted per mission.
+- The lumped mass sits at the origin and is rigidly coupled to the four tie rods at z = 0. The rods run between the inner faces of the two end plates.
+- The model is symmetric, so the centre of gravity is at the origin, inside the +/-2 cm range of the CDS.
 
-## 6. Material
+## 6. Materials
 
-Structure: aluminium 6061-T6. Units are mm, tonne, s, N and MPa.
+Units are mm, tonne, s, N and MPa.
+
+Structure: aluminium 6061-T6.
 
 | Property | Value | Note |
 |---|---|---|
@@ -73,7 +95,15 @@ Structure: aluminium 6061-T6. Units are mm, tonne, s, N and MPa.
 | Poisson's ratio | 0.33 | the datasheet's estimate from trends in similar aluminium alloys |
 | Density | 2.7e-9 tonne/mm3 (2.7 g/cm3) | typical value |
 
-The datasheet labels its Aluminum Association data "not for design". The study compares architectures and uses no strength property. Frequencies scale with the square root of E, so a 1 % change in E shifts them by about 0.5 %. The tie-rod material is recorded with its own source at the geometry stage.
+Tie rods: stainless steel AISI 304.
+
+| Property | Value | Note |
+|---|---|---|
+| Young's modulus E | 193,000 MPa | low end of the datasheet range of 193 GPa to 200 GPa |
+| Poisson's ratio | 0.29 | datasheet |
+| Density | 8.0e-9 tonne/mm3 (8.0 g/cm3) | datasheet |
+
+The aluminium datasheet labels its Aluminum Association data "not for design", and the stainless steel datasheet cites no source and gives no typical-value label. The study compares architectures and uses no strength property. Frequencies scale with the square root of E, so a 1 % change in E shifts structure-dominated frequencies by about 0.5 %. The spread of 193 GPa to 200 GPa in the rod modulus changes the rod bending stiffness by 3.6 % and the payload-mode frequency by about 1.8 %.
 
 ## 7. Analysis and boundary conditions
 
@@ -119,13 +149,14 @@ The predictions are registered after the geometry is fixed and before the first 
 - No printed circuit boards, solar panels or other hardware.
 - Linear analysis with no damping.
 - Typical, not design, material properties.
-- Envelope tolerances from the CDS drawings are not checked.
+- The model is nominal: the +/-0.1 mm drawing tolerance and manufacturing tolerances are not exercised.
 - No test data are available for the frequencies.
 
 ## 13. References
 
-- CubeSat Design Specification Rev. 14.1 (CP-CDS-R14.1), February 2022: https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf
+- CubeSat Design Specification Rev. 14.1 (CP-CDS-R14.1), February 2022, including the 1U drawing CDS-14-001 in Appendix B: https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf
 - Aluminum 6061-T6 / 6061-T651 datasheet, Aerospace Metals (Aluminum Association typical values): https://www.aerospacemetals.com/wp-content/uploads/2023/06/Aluminum-6061-T6-6061-T651.pdf
+- AISI Type 304 Stainless Steel datasheet, Aerospace Metals: https://www.aerospacemetals.com/wp-content/uploads/2023/07/AISI-Type-304-Stainless-Steel.pdf
 - Blevins, R. D., Formulas for Natural Frequency and Mode Shape (Euler-Bernoulli cantilever frequencies).
 - Dhondt, G., CalculiX CrunchiX User's Manual (`*FREQUENCY`).
 - Geuzaine, C. and Remacle, J.-F., Gmsh: a three-dimensional finite element mesh generator with built-in pre- and post-processing facilities, International Journal for Numerical Methods in Engineering 79(11), 2009.
