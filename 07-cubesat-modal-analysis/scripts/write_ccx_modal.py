@@ -3,7 +3,7 @@
 Write a CalculiX modal case for a Project 07 mesh (.inp from mesh_cubesat.py).
 
     /usr/bin/python3 scripts/write_ccx_modal.py mesh/<name>.inp --bc fixed|free
-        [--modes 20] [--total-mass 1.33] [--rod-E 193000]
+        [--modes 20] [--total-mass 1.33] [--rod-E 193000] [--payload block8|point] [--block A B H]
 
 Writes simulation/<case>/<case>.inp and results/case_<case>.json.
 Payload mass = total mass target - structure mass computed from the mesh (exact tet10 volumes).
@@ -64,11 +64,15 @@ def main():
     ap.add_argument("--modes", type=int, default=20)
     ap.add_argument("--total-mass", type=float, default=1.33, help="total mass in kg")
     ap.add_argument("--rod-E", type=float, default=193000.0, help="rod Young's modulus in MPa")
+    ap.add_argument("--payload", choices=["block8", "point"], default="block8",
+                    help="block8: eight point masses with the inertia of a uniform block; point: one point mass")
+    ap.add_argument("--block", type=float, nargs=3, default=[90.0, 90.0, 80.0], metavar=("A", "B", "H"),
+                    help="payload block size in mm (x, y, z) for --payload block8")
     args = ap.parse_args()
 
     mesh = os.path.abspath(args.mesh)
     mname = os.path.splitext(os.path.basename(mesh))[0]
-    case = (mname + "_" + args.bc).replace(".", "p")
+    case = (mname + "_" + args.bc + ("_b8" if args.payload == "block8" else "")).replace(".", "p")
     outdir = os.path.join(ROOT, "simulation", case)
     os.makedirs(outdir, exist_ok=True)
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
@@ -102,16 +106,47 @@ def main():
 
     ref, rot = int(ids.max()) + 1, int(ids.max()) + 2
     rel = os.path.relpath(mesh, outdir)
+    if args.payload == "point":
+        rb_set = "ROD_MID"
+        payload_lines = ["*NODE", "%d, 0., 0., 0." % ref, "%d, 0., 0., 0." % rot,
+                         "*ELEMENT, TYPE=MASS, ELSET=PAYLOAD", "%d, %d" % (MASS_ELEMENT_ID, ref),
+                         "*MASS, ELSET=PAYLOAD", "%.10e" % payload_t]
+    else:
+        rb_set = "PAYLOAD_RB"
+        a, b, h = args.block
+        k = 2.0 * np.sqrt(3.0)
+        pts = [(sx * a / k, sy * b / k, sz * h / k) for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
+        mass_nodes = [ref + 2 + i for i in range(8)]
+        m8 = payload_t / 8.0
+        ixx = sum(m8 * (p[1] ** 2 + p[2] ** 2) for p in pts)
+        iyy = sum(m8 * (p[0] ** 2 + p[2] ** 2) for p in pts)
+        izz = sum(m8 * (p[0] ** 2 + p[1] ** 2) for p in pts)
+        print("payload block %.0f x %.0f x %.0f mm, inertia Ixx %.4f Iyy %.4f Izz %.4f t mm2"
+              % (a, b, h, ixx, iyy, izz))
+        # a node that exists only in a MASS element cannot be a dependent node of *RIGID BODY (CalculiX 2.23,
+        # add_bo_st error), so each lumped mass is carried by one tiny dense C3D4 tetrahedron instead
+        pa = 0.5  # mm, half-size of the tetrahedron (volume 8 pa^3 / 3)
+        v = [(pa, pa, pa), (pa, -pa, -pa), (-pa, pa, -pa), (-pa, -pa, pa)]
+        if np.linalg.det(np.array([np.subtract(v[1], v[0]), np.subtract(v[2], v[0]), np.subtract(v[3], v[0])])) < 0:
+            v = [v[0], v[1], v[3], v[2]]
+        vol = 8.0 * pa ** 3 / 3.0
+        tet_nodes, node_lines, elem_lines = [], [], []
+        for i, p in enumerate(pts):
+            ns = [ref + 2 + 4 * i + j for j in range(4)]
+            tet_nodes += ns
+            node_lines += ["%d, %.6f, %.6f, %.6f" % (n, p[0] + q[0], p[1] + q[1], p[2] + q[2]) for n, q in zip(ns, v)]
+            elem_lines.append("%d, %d, %d, %d, %d" % (MASS_ELEMENT_ID + i, *ns))
+        payload_lines = ["*NODE", "%d, 0., 0., 0." % ref, "%d, 0., 0., 0." % rot] + node_lines
+        payload_lines += ["*ELEMENT, TYPE=C3D4, ELSET=PAYLOAD"] + elem_lines
+        payload_lines += ["*MATERIAL, NAME=PAYLOADDENSE", "*ELASTIC", "1000., 0.3", "*DENSITY", "%.6e" % (m8 / vol),
+                          "*SOLID SECTION, ELSET=PAYLOAD, MATERIAL=PAYLOADDENSE"]
+        payload_lines += ["*NSET, NSET=PAYLOAD_NODES"] + ["%d" % n for n in tet_nodes]
+        payload_lines += ["*NSET, NSET=PAYLOAD_RB", "ROD_MID, PAYLOAD_NODES"]
+        print("own inertia of the eight dense tetrahedra: %.2e t mm2 per axis" % (8 * m8 * 2 * pa ** 2 / 5))
     L = [
         "** Project 07 modal case %s" % case,
         "*INCLUDE, INPUT=%s" % rel,
-        "*NODE",
-        "%d, 0., 0., 0." % ref,
-        "%d, 0., 0., 0." % rot,
-        "*ELEMENT, TYPE=MASS, ELSET=PAYLOAD",
-        "%d, %d" % (MASS_ELEMENT_ID, ref),
-        "*MASS, ELSET=PAYLOAD",
-        "%.10e" % payload_t,
+    ] + payload_lines + [
         "*MATERIAL, NAME=AL6061T6",
         "*ELASTIC",
         "%.1f, %.3f" % (E_AL, NU_AL),
@@ -124,7 +159,7 @@ def main():
         "%.6e" % RHO["STEEL"],
         "*SOLID SECTION, ELSET=ALUMINIUM, MATERIAL=AL6061T6",
         "*SOLID SECTION, ELSET=STEEL, MATERIAL=AISI304",
-        "*RIGID BODY, NSET=ROD_MID, REF NODE=%d, ROT NODE=%d" % (ref, rot),
+        "*RIGID BODY, NSET=%s, REF NODE=%d, ROT NODE=%d" % (rb_set, ref, rot),
     ]
     if args.bc == "fixed":
         L += ["*BOUNDARY", "BASE, 1, 3"]
@@ -139,6 +174,7 @@ def main():
         "rod_E_MPa": args.rod_E, "total_mass_kg": args.total_mass,
         "structure_mass_g": structure_t * 1e6, "payload_mass_g": payload_t * 1e6,
         "min_element_volume_mm3": vmin, "sets": stats,
+        "payload_model": args.payload, "payload_block_mm": list(args.block),
     }
     with open(os.path.join(ROOT, "results", "case_%s.json" % case), "w") as f:
         json.dump(info, f, indent=2)
