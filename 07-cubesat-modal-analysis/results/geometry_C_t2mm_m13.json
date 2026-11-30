@@ -1,0 +1,24 @@
+{
+  "variant": "C",
+  "panel_t_mm": 2.0,
+  "gmsh": "4.15.2",
+  "aluminium_volume_mm3": 123626.07076618307,
+  "aluminium_mass_g": 333.7903910686943,
+  "rod_volume_mm3": 2827.4333882308138,
+  "rod_mass_g": 22.61946710584651,
+  "extents_mm": [
+    100.0000003,
+    100.0000003,
+    113.5000003
+  ],
+  "centre_of_mass_mm": [
+    -3.0496145181944895e-14,
+    -1.3232741300893795e-14,
+    5.551667327386477e-15
+  ],
+  "failed_checks": 0,
+  "window_margin_mm": 13.0,
+  "window_lateral_mm": 57.0,
+  "window_length_mm": 74.0,
+  "removed_area_fraction": 0.5081927710843374
+}
