@@ -1,0 +1,20 @@
+{
+  "name": "A_t2mm_h2.5_hr0.85",
+  "variant": "A",
+  "panel_t_mm": 2.0,
+  "h_mm": 2.5,
+  "h_rod_mm": 0.85,
+  "gmsh": "4.15.2",
+  "tetrahedra": 118117,
+  "nodes": 227615,
+  "elements_aluminium": 94125,
+  "elements_steel": 23992,
+  "min_sicn": 0.23031735965824096,
+  "median_sicn": 0.8601346134137232,
+  "min_gamma": 0.21696168603970817,
+  "min_volume_mm3": 0.013767426219223115,
+  "nodes_base": 404,
+  "nodes_rod_mid": 292,
+  "generation_s": 13.319277048110962,
+  "failed_checks": 0
+}
