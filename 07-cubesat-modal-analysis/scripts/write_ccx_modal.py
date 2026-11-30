@@ -73,6 +73,8 @@ def main():
     mesh = os.path.abspath(args.mesh)
     mname = os.path.splitext(os.path.basename(mesh))[0]
     case = (mname + "_" + args.bc + ("_b8" if args.payload == "block8" else "")).replace(".", "p")
+    if abs(args.total_mass - 1.33) > 1e-9:    # other total-mass cases must not overwrite the 1.33 kg baseline
+        case += ("_M%gkg" % args.total_mass).replace(".", "p")
     outdir = os.path.join(ROOT, "simulation", case)
     os.makedirs(outdir, exist_ok=True)
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
