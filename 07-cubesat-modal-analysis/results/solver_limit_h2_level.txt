@@ -1,0 +1,16 @@
+Project 07, V3: the finest planned mesh level could not be solved.
+
+Case: A_t2mm_h2_hr0p7_fixed_b8 (global size 2 mm, rod size 0.7 mm, 201,512 tetrahedra, 373,897 mesh nodes)
+Solver: CalculiX 2.23, default sparse solver (SPOOLES), *FREQUENCY, 20 modes; 16 cores, 11 GB RAM
+Equations: 1,118,625; lower triangular nonzeros: 39,426,882
+
+Attempt 1: exit code 139 (signal 11) after 4:22; peak resident memory 6,606,056 kB; the log held only the banner.
+Attempt 2 (stack limit unlimited, OMP_STACKSIZE=256M, line-buffered output): exit code 139 after 4:14;
+peak resident memory 6,606,104 kB; the log ends at "Factoring the system of equations using the symmetric spooles solver".
+
+The crash is deterministic and happens inside the factorisation; raising the stack limits did not change it.
+The crash registers showed a negative 32-bit value and 46,340 (the largest n with n^2 below 2^31), which is
+consistent with, but does not prove, a 32-bit integer overflow in the solver. Not investigated further.
+
+Consequence: the convergence study uses global sizes of 4, 3 and 2.5 mm (rod sizes 1.5, 1.0 and 0.85 mm).
+The 2.5 mm level solved with a peak resident memory of 3.82 GB in 5:58.

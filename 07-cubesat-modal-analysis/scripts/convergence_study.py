@@ -7,7 +7,8 @@ V3 mesh-convergence analysis for three Project 07 cases (coarse, medium, fine).
 Characteristic size h = (V / N_elements)^(1/3) from results/case_<case>.json.
 Per mode: successive changes, observed order p from the three values (capped at 4, the theoretical
 eigenvalue rate 2k for k = 2 quadratic elements; p = 2 is assumed and flagged when it cannot be
-determined), Richardson extrapolation, error of the fine level and GCI (Fs = 1.25, Celik et al. 2008).
+determined or is below 1 (rule added after the first run, which gave unreliable error bars for modes
+with p below 1)), Richardson extrapolation, error of the fine level and GCI (Fs = 1.25, Celik et al. 2008).
 Criterion V3: modes 1-6 change by less than 1 % between the two finest levels.
 Writes results/convergence_<tag>.csv and figures/convergence_<tag>.png. Exit code 0 when V3 passes.
 """
@@ -28,7 +29,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from modes_summary import read_freqs  # noqa: E402
 
-P_CAP, P_ASSUMED, FS = 4.0, 2.0, 1.25
+P_CAP, P_ASSUMED, P_MIN, FS = 4.0, 2.0, 1.0, 1.25
 OKABE = ["#0072B2", "#E69F00", "#009E73", "#D55E00", "#CC79A7", "#56B4E9"]
 MARKS = ["o", "s", "^", "D", "v", "P"]
 
@@ -74,7 +75,7 @@ def main():
         e21, e32 = f2 - f1, f3 - f2
         p_obs = observed_order(e21, e32, r21, r32)
         flag = ""
-        if np.isnan(p_obs):
+        if np.isnan(p_obs) or p_obs < P_MIN:
             p, flag = P_ASSUMED, "*"
         else:
             p = min(p_obs, P_CAP)
@@ -85,7 +86,8 @@ def main():
         rows.append([k, f1, f2, f3, d21, d32, p_obs, p, fext, err_fine, gci, flag])
         print("%4d %8.2f %8.2f %8.2f %8.3f %8.3f %6s %6.2f %8.2f %10.3f %8.3f %s"
               % (k, f1, f2, f3, d21, d32, "nan" if np.isnan(p_obs) else "%.2f" % p_obs, p, fext, err_fine, gci, flag))
-    print("* order not determinable (non-monotone or non-decreasing steps): p = %.1f assumed" % P_ASSUMED)
+    print("* order not determinable (non-monotone steps) or below %.1f (not asymptotic): p = %.1f assumed"
+          % (P_MIN, P_ASSUMED))
 
     out_csv = os.path.join(ROOT, "results", "convergence_%s.csv" % args.tag)
     with open(out_csv, "w", newline="") as fh:
