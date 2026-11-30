@@ -5,6 +5,7 @@ Mesh the Project 07 CubeSat model with quadratic tetrahedra and write a CalculiX
 Run from the project root with the system interpreter:
 
     /usr/bin/python3 scripts/mesh_cubesat.py --variant A --panel-t 2.0 --h 3.0 --h-rod 1.0
+    /usr/bin/python3 scripts/mesh_cubesat.py --variant C --panel-t 2.0 --window-margin 13 --h 3.0 --h-rod 1.0
 
 Writes mesh/<name>.inp (nodes, C3D10 elements in ELSET ALUMINIUM and STEEL, NSET BASE and
 ROD_MID) and results/mesh_<name>.json. The .inp is written here, not by the Gmsh exporter,
@@ -65,14 +66,22 @@ def write_inp(path, header, coords, elems, nsets):
 
 def main():
     ap = argparse.ArgumentParser(description="Mesh the Project 07 CubeSat model (C3D10)")
-    ap.add_argument("--variant", default="A", choices=["A", "B"])
+    ap.add_argument("--variant", default="A", choices=["A", "B", "C"])
     ap.add_argument("--panel-t", type=float, default=2.0)
+    ap.add_argument("--window-margin", type=float, default=cg.WINDOW_MARGIN,
+                    help="panel edge to window edge, mm (variant C)")
     ap.add_argument("--h", type=float, required=True, help="global maximum element size, mm")
     ap.add_argument("--h-rod", type=float, required=True, help="element size on the tie rods, mm")
     args = ap.parse_args()
 
-    panel_t = args.panel_t if args.variant == "A" else 0.0
-    gname = "A_t%gmm" % panel_t if args.variant == "A" else "B"
+    panel_t = args.panel_t if args.variant in ("A", "C") else 0.0
+    margin = args.window_margin if args.variant == "C" else 0.0
+    if args.variant == "A":
+        gname = "A_t%gmm" % panel_t
+    elif args.variant == "C":
+        gname = "C_t%gmm_m%g" % (panel_t, margin)
+    else:
+        gname = "B"
     name = "%s_h%g_hr%g" % (gname, args.h, args.h_rod)
     os.makedirs(os.path.join(ROOT, "mesh"), exist_ok=True)
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
@@ -84,7 +93,7 @@ def main():
     fails = 0
     try:
         gmsh.model.add("cubesat")
-        cg.build(args.variant, panel_t)
+        cg.build(args.variant, panel_t, margin)
         body, rods = cg.classify()
 
         # finer elements on the rods and, through the shared boundary points, around them
@@ -166,6 +175,8 @@ def main():
                 "min_gamma": float(gamma.min()), "min_volume_mm3": float(vol.min()),
                 "nodes_base": len(nsets["BASE"]), "nodes_rod_mid": len(nsets["ROD_MID"]),
                 "generation_s": t_gen, "failed_checks": fails}
+        if args.variant == "C":
+            data["window_margin_mm"] = margin
         with open(json_path, "w") as f:
             json.dump(data, f, indent=2)
         print("mesh written:", inp_path)

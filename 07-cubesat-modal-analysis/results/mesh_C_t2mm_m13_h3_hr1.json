@@ -1,0 +1,21 @@
+{
+  "name": "C_t2mm_m13_h3_hr1",
+  "variant": "C",
+  "panel_t_mm": 2.0,
+  "h_mm": 3.0,
+  "h_rod_mm": 1.0,
+  "gmsh": "4.15.2",
+  "tetrahedra": 65075,
+  "nodes": 128649,
+  "elements_aluminium": 51588,
+  "elements_steel": 13487,
+  "min_sicn": 0.2986620391755306,
+  "median_sicn": 0.8198725081583197,
+  "min_gamma": 0.21626154238889353,
+  "min_volume_mm3": 0.030854291617739914,
+  "nodes_base": 328,
+  "nodes_rod_mid": 188,
+  "generation_s": 4.204986810684204,
+  "failed_checks": 0,
+  "window_margin_mm": 13.0
+}
