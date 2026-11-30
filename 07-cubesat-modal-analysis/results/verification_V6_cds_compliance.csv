@@ -1,0 +1,56 @@
+case,rule,strength,requirement,measured,status
+A_t1mm,3.1,shall,envelope 100.0 x 100.0 x 113.5 mm +/-0.1,100.000 x 100.000 x 113.500 mm,PASS
+A_t1mm,2.2.3,shall,protrusion beyond the rail plane <= 6.5 mm,0.000 mm,PASS
+A_t1mm,2.2.5,shall,rail width >= 8.5 mm,8.500 mm (end faces 4+4),PASS
+A_t1mm,2.2.8,shall,rail end contact >= 6.5 x 6.5 mm,"min side 8.500 mm, min area 72.04 mm2",PASS
+A_t1mm,2.2.11,shall,CoG within +/-20 mm of the geometric centre,max |c| = 3.73e-14 mm,PASS
+A_t1mm,2.2.7,should,"rail edges rounded, r >= 1 mm","4 long corner fillets, r = 1.000/1.000/1.000/1.000 mm",PARTIAL (documented: other rail edges sharp)
+A_t1mm,2.2.9,should,>= 75 % of the rail length in contact,continuous rail edge 100.0 % of 113.5 mm,MET
+A_t1mm,2.2.10,note,typical maximum mass 2.00 kg (1U),structure 357.9 g; study totals 1.00/1.33/2.00 kg,MET
+A_t1mm,2.2.12,should,aluminium alloy structure,Al 6061-T6 in the model (rho 2.7e-09 t/mm3),BY SPECIFICATION
+A_t1mm,2.2.6,should,surface roughness below 1.6 um,-,NOT MODELLED
+A_t1mm,2.2.13,shall,hard anodizing of external aluminium surfaces,-,NOT MODELLED
+A_t2mm,3.1,shall,envelope 100.0 x 100.0 x 113.5 mm +/-0.1,100.000 x 100.000 x 113.500 mm,PASS
+A_t2mm,2.2.3,shall,protrusion beyond the rail plane <= 6.5 mm,0.000 mm,PASS
+A_t2mm,2.2.5,shall,rail width >= 8.5 mm,8.500 mm (end faces 4+4),PASS
+A_t2mm,2.2.8,shall,rail end contact >= 6.5 x 6.5 mm,"min side 8.500 mm, min area 72.04 mm2",PASS
+A_t2mm,2.2.11,shall,CoG within +/-20 mm of the geometric centre,max |c| = 1.53e-14 mm,PASS
+A_t2mm,2.2.7,should,"rail edges rounded, r >= 1 mm","4 long corner fillets, r = 1.000/1.000/1.000/1.000 mm",PARTIAL (documented: other rail edges sharp)
+A_t2mm,2.2.9,should,>= 75 % of the rail length in contact,continuous rail edge 100.0 % of 113.5 mm,MET
+A_t2mm,2.2.10,note,typical maximum mass 2.00 kg (1U),structure 447.5 g; study totals 1.00/1.33/2.00 kg,MET
+A_t2mm,2.2.12,should,aluminium alloy structure,Al 6061-T6 in the model (rho 2.7e-09 t/mm3),BY SPECIFICATION
+A_t2mm,2.2.6,should,surface roughness below 1.6 um,-,NOT MODELLED
+A_t2mm,2.2.13,shall,hard anodizing of external aluminium surfaces,-,NOT MODELLED
+A_t3mm,3.1,shall,envelope 100.0 x 100.0 x 113.5 mm +/-0.1,100.000 x 100.000 x 113.500 mm,PASS
+A_t3mm,2.2.3,shall,protrusion beyond the rail plane <= 6.5 mm,0.000 mm,PASS
+A_t3mm,2.2.5,shall,rail width >= 8.5 mm,8.500 mm (end faces 4+4),PASS
+A_t3mm,2.2.8,shall,rail end contact >= 6.5 x 6.5 mm,"min side 8.500 mm, min area 72.04 mm2",PASS
+A_t3mm,2.2.11,shall,CoG within +/-20 mm of the geometric centre,max |c| = 1.07e-14 mm,PASS
+A_t3mm,2.2.7,should,"rail edges rounded, r >= 1 mm","4 long corner fillets, r = 1.000/1.000/1.000/1.000 mm",PARTIAL (documented: other rail edges sharp)
+A_t3mm,2.2.9,should,>= 75 % of the rail length in contact,continuous rail edge 100.0 % of 113.5 mm,MET
+A_t3mm,2.2.10,note,typical maximum mass 2.00 kg (1U),structure 537.2 g; study totals 1.00/1.33/2.00 kg,MET
+A_t3mm,2.2.12,should,aluminium alloy structure,Al 6061-T6 in the model (rho 2.7e-09 t/mm3),BY SPECIFICATION
+A_t3mm,2.2.6,should,surface roughness below 1.6 um,-,NOT MODELLED
+A_t3mm,2.2.13,shall,hard anodizing of external aluminium surfaces,-,NOT MODELLED
+B,3.1,shall,envelope 100.0 x 100.0 x 113.5 mm +/-0.1,100.000 x 100.000 x 113.500 mm,PASS
+B,2.2.3,shall,protrusion beyond the rail plane <= 6.5 mm,0.000 mm,PASS
+B,2.2.5,shall,rail width >= 8.5 mm,8.500 mm (end faces 4+4),PASS
+B,2.2.8,shall,rail end contact >= 6.5 x 6.5 mm,"min side 8.500 mm, min area 72.04 mm2",PASS
+B,2.2.11,shall,CoG within +/-20 mm of the geometric centre,max |c| = 1.91e-14 mm,PASS
+B,2.2.7,should,"rail edges rounded, r >= 1 mm","4 long corner fillets, r = 1.000/1.000/1.000/1.000 mm",PARTIAL (documented: other rail edges sharp)
+B,2.2.9,should,>= 75 % of the rail length in contact,continuous rail edge 100.0 % of 113.5 mm,MET
+B,2.2.10,note,typical maximum mass 2.00 kg (1U),structure 268.2 g; study totals 1.00/1.33/2.00 kg,MET
+B,2.2.12,should,aluminium alloy structure,Al 6061-T6 in the model (rho 2.7e-09 t/mm3),BY SPECIFICATION
+B,2.2.6,should,surface roughness below 1.6 um,-,NOT MODELLED
+B,2.2.13,shall,hard anodizing of external aluminium surfaces,-,NOT MODELLED
+C_t2mm_m13,3.1,shall,envelope 100.0 x 100.0 x 113.5 mm +/-0.1,100.000 x 100.000 x 113.500 mm,PASS
+C_t2mm_m13,2.2.3,shall,protrusion beyond the rail plane <= 6.5 mm,0.000 mm,PASS
+C_t2mm_m13,2.2.5,shall,rail width >= 8.5 mm,8.500 mm (end faces 4+4),PASS
+C_t2mm_m13,2.2.8,shall,rail end contact >= 6.5 x 6.5 mm,"min side 8.500 mm, min area 72.04 mm2",PASS
+C_t2mm_m13,2.2.11,shall,CoG within +/-20 mm of the geometric centre,max |c| = 4.81e-14 mm,PASS
+C_t2mm_m13,2.2.7,should,"rail edges rounded, r >= 1 mm","4 long corner fillets, r = 1.000/1.000/1.000/1.000 mm",PARTIAL (documented: other rail edges sharp)
+C_t2mm_m13,2.2.9,should,>= 75 % of the rail length in contact,continuous rail edge 100.0 % of 113.5 mm,MET
+C_t2mm_m13,2.2.10,note,typical maximum mass 2.00 kg (1U),structure 356.4 g; study totals 1.00/1.33/2.00 kg,MET
+C_t2mm_m13,2.2.12,should,aluminium alloy structure,Al 6061-T6 in the model (rho 2.7e-09 t/mm3),BY SPECIFICATION
+C_t2mm_m13,2.2.6,should,surface roughness below 1.6 um,-,NOT MODELLED
+C_t2mm_m13,2.2.13,shall,hard anodizing of external aluminium surfaces,-,NOT MODELLED
