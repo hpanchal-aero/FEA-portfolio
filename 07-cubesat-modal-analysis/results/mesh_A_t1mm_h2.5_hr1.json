@@ -1,0 +1,20 @@
+{
+  "name": "A_t1mm_h2.5_hr1",
+  "variant": "A",
+  "panel_t_mm": 1.0,
+  "h_mm": 2.5,
+  "h_rod_mm": 1.0,
+  "gmsh": "4.15.2",
+  "tetrahedra": 114881,
+  "nodes": 221977,
+  "elements_aluminium": 101289,
+  "elements_steel": 13592,
+  "min_sicn": 0.23889985317431517,
+  "median_sicn": 0.7863175068463191,
+  "min_gamma": 0.20072988989007734,
+  "min_volume_mm3": 0.03349718880417306,
+  "nodes_base": 404,
+  "nodes_rod_mid": 188,
+  "generation_s": 8.417624950408936,
+  "failed_checks": 0
+}

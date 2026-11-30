@@ -1,0 +1,29 @@
+{
+  "case": "A_t1mm_h2p5_hr1_fixed_b8",
+  "mesh": "A_t1mm_h2.5_hr1.inp",
+  "bc": "fixed",
+  "modes": 20,
+  "rod_E_MPa": 193000.0,
+  "total_mass_kg": 1.33,
+  "structure_mass_g": 357.8699577083866,
+  "payload_mass_g": 972.1300422916134,
+  "min_element_volume_mm3": 0.033919973954084484,
+  "sets": {
+    "ALUMINIUM": {
+      "elements": 101289,
+      "volume_mm3": 124168.76302754284,
+      "mass_g": 335.2556601743657
+    },
+    "STEEL": {
+      "elements": 13592,
+      "volume_mm3": 2826.787191752612,
+      "mass_g": 22.6142975340209
+    }
+  },
+  "payload_model": "block8",
+  "payload_block_mm": [
+    90.0,
+    90.0,
+    80.0
+  ]
+}

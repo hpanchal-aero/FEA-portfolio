@@ -1,0 +1,20 @@
+{
+  "name": "B_h2.5_hr0.85",
+  "variant": "B",
+  "panel_t_mm": 0.0,
+  "h_mm": 2.5,
+  "h_rod_mm": 0.85,
+  "gmsh": "4.15.2",
+  "tetrahedra": 91912,
+  "nodes": 171996,
+  "elements_aluminium": 67843,
+  "elements_steel": 24069,
+  "min_sicn": 0.23910917038194537,
+  "median_sicn": 0.8132932863496616,
+  "min_gamma": 0.21736526259971004,
+  "min_volume_mm3": 0.01262740444411141,
+  "nodes_base": 404,
+  "nodes_rod_mid": 324,
+  "generation_s": 6.537691831588745,
+  "failed_checks": 0
+}

@@ -1,0 +1,29 @@
+{
+  "case": "A_t3mm_h3_hr1_fixed_b8",
+  "mesh": "A_t3mm_h3_hr1.inp",
+  "bc": "fixed",
+  "modes": 20,
+  "rod_E_MPa": 193000.0,
+  "total_mass_kg": 1.33,
+  "structure_mass_g": 537.1498390905267,
+  "payload_mass_g": 792.8501609094734,
+  "min_element_volume_mm3": 0.030854300763624342,
+  "sets": {
+    "ALUMINIUM": {
+      "elements": 58743,
+      "volume_mm3": 190568.766874105,
+      "mass_g": 514.5356705600835
+    },
+    "STEEL": {
+      "elements": 13474,
+      "volume_mm3": 2826.771066305385,
+      "mass_g": 22.61416853044308
+    }
+  },
+  "payload_model": "block8",
+  "payload_block_mm": [
+    90.0,
+    90.0,
+    80.0
+  ]
+}
