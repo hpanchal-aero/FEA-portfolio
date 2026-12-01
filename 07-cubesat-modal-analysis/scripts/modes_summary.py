@@ -78,7 +78,7 @@ def read_freqs(path):
 def regions(xyz, is_rod):
     x, y, z = xyz.T
     reg = np.full(len(xyz), 3)
-    reg[(np.abs(x) > 41.5) & (np.abs(y) > 41.5)] = 2
+    reg[(np.abs(x) > 41.5 - 1e-6) & (np.abs(y) > 41.5 - 1e-6)] = 2
     reg[np.abs(z) >= 50.0 - 1e-6] = 1
     reg[is_rod] = 0
     return reg
