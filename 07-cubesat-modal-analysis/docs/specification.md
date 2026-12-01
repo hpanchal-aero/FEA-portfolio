@@ -1,6 +1,6 @@
 # Project 07 Specification: CubeSat Modal Analysis
 
-Status: scope and baseline geometry approved 2026-11-28. The side-panel cutout pattern of variant C is recorded in section 4 when it is designed at the geometry stage.
+Status: scope and baseline geometry approved 2026-11-28. Decisions D10 (payload rotary inertia, 2026-11-29) and D11 (variant C window pattern, 2026-11-30) were taken during implementation and are recorded in section 2 and section 4.
 
 ## 1. Research question and objective
 
@@ -21,6 +21,8 @@ Objective: determine the first 20 natural frequencies, the mode shapes and the e
 | D7 | Independence | The project is built from scratch; no geometry, files or pipeline are reused from earlier projects | Reusing earlier geometry |
 | D8 | Baseline geometry (variant A) | Four square rails, two notched end plates recessed behind the rail ends, four flush side panels, all bonded into one body (section 3) | Different standoff or end-plate thickness; panels recessed behind the rails |
 | D9 | Tie rods | Four M3 (3 mm) stainless steel rods, 100 mm long, at (+/-35, +/-35) mm | M2 and M4 rods |
+| D10 | Payload rotary inertia (2026-11-29) | Eight point masses of one eighth of the payload mass each, at the corners of a box scaled to the rotary inertia of a uniform 90 mm x 90 mm x 80 mm block (the block envelope is an assumption), rigidly tied to the rod group at z = 0. Replaces the single translation-only point mass, which placed the payload torsion mode far too high in the first coarse run | A single point mass; a solid payload block of elements |
+| D11 | Variant C window pattern (2026-11-30) | One centred rectangular window in each of the four side panels, all identical, end plates closed, sized to remove about half of each panel's area. The CDS prescribes no pattern | A grid of circular lightening holes; windows on two opposing panels only |
 
 Assumptions made by the author (not review decisions):
 
@@ -47,7 +49,7 @@ The structure is built to the CubeSat Design Specification Rev. 14.1 (CP-CDS-R14
 | Side panels | four, 83 mm x 100 mm x 2 mm, between adjacent rails and between the end plates (z = +/-50.0 mm), flush with the rail outer faces (zero protrusion) |
 | Joints | rails, end plates and panels are fused into one solid |
 | Tie rods | four, 3 mm diameter, 100 mm long, at (x, y) = (+/-35, +/-35) mm, between the inner faces of the end plates |
-| Payload | lumped mass at the origin, rigidly coupled to the four rods at z = 0 |
+| Payload | eight point masses (D10) at the corners of a box representing a uniform 90 mm x 90 mm x 80 mm block centred at the origin, rigidly coupled to the four rods at z = 0 |
 
 ### 3.3 CDS rules checked by script
 
@@ -74,13 +76,13 @@ The rails and end plates are identical in every variant; only the side panels ch
 | A (1 mm) | four closed panels, 1 mm |
 | A (3 mm) | four closed panels, 3 mm |
 | B | none (open frame: rails and end plates only) |
-| C | four panels of 2 mm with cutouts (pattern fixed at the geometry stage) |
+| C | four panels of 2 mm, each with one centred rectangular window of 57 mm (width) x 74 mm (height, along Z): 13 mm margin to the rails and end plates, 50.8 % of the 83 mm x 100 mm panel area removed, sharp corners; end plates closed (D11) |
 
 ## 5. Mass and payload model
 
 - The total satellite mass is the structure, the tie rods and the lumped payload mass together: 1.33 kg baseline, with 1.0 kg and 2.0 kg sensitivity cases on variant A (2 mm). The lumped mass is the total minus the structure and rod masses; a case is invalid if that difference is not positive.
 - The baseline 1.33 kg is an assumption. CDS Table 1 (Note 2.2.10) gives a typical maximum of 2.00 kg for a 1U CubeSat, and larger masses may be accepted per mission.
-- The lumped mass sits at the origin and is rigidly coupled to the four tie rods at z = 0. The rods run between the inner faces of the two end plates.
+- The payload is eight point masses of one eighth of the payload mass each (D10), arranged to give the rotary inertia of a uniform 90 mm x 90 mm x 80 mm block centred at the origin, and rigidly coupled to the four tie rods at z = 0. In the model each point mass is a small, very dense C3D4 element tied into a CalculiX rigid body, because a CalculiX mass element carries no rotary inertia and cannot be a dependent node of a rigid body. The rods run between the inner faces of the two end plates.
 - The model is symmetric, so the centre of gravity is at the origin, inside the +/-2 cm range of the CDS.
 
 ## 6. Materials
@@ -144,7 +146,9 @@ The predictions are registered after the geometry is fixed and before the first 
 ## 12. Known limitations
 
 - No bolted joints, fasteners or contact; the structure is one bonded body.
-- The payload is a point mass without rotational inertia, rigidly coupled to the rods.
+- The payload is eight point masses (D10) with the rotary inertia of an assumed 90 mm x 90 mm x 80 mm block, rigidly coupled to the rods at their mid-plane. The block envelope is an assumption, and a real payload is not rigid and has its own modes.
+- The element-size ladder stops at 2.5 mm: a 2 mm level exceeded the capacity of the direct solver (SPOOLES) in this environment, which failed at about 1.1 million equations.
+- The windows of variant C have sharp corners.
 - The base is an idealised fixed support, not the real deployer contact.
 - No printed circuit boards, solar panels or other hardware.
 - Linear analysis with no damping.
