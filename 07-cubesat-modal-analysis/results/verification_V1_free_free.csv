@@ -1,0 +1,8 @@
+mode,eigenvalue_rad2_per_s2,f_equivalent_Hz,percent_of_first_elastic,role,status
+1,-1.521903e-04,1.963422e-03,9.209568e-04,rigid-body,PASS
+2,-1.208740e-04,1.749793e-03,8.207525e-04,rigid-body,PASS
+3,-7.496781e-05,1.378026e-03,6.463730e-04,rigid-body,PASS
+4,-7.701923e-06,4.416922e-04,2.071788e-04,rigid-body,PASS
+5,1.657359e-05,6.479305e-04,3.039163e-04,rigid-body,PASS
+6,5.595279e-05,1.190504e-03,5.584144e-04,rigid-body,PASS
+7,1.794356e+06,2.131937e+02,,first elastic,-
