@@ -1,0 +1,6 @@
+case,total_mass_kg,expected_Fz_N,reaction_Fz_N,difference_N,difference_pct,difference_mass_equivalent_g,reaction_Fx_N,reaction_Fy_N,within_0p1pct
+A_t2mm_h3_hr1_fixed_b8,1.330,13.047300,13.045220,-0.002080,-0.01594,-0.2120,7.267e-15,-2.046e-13,yes
+B_h3_hr1_fixed_b8,1.330,13.047300,13.045230,-0.002070,-0.01587,-0.2110,7.061e-13,-3.612e-12,yes
+C_t2mm_m13_h3_hr1_fixed_b8,1.330,13.047300,13.045170,-0.002130,-0.01633,-0.2171,1.474e-12,4.898e-13,yes
+A_t2mm_h3_hr1_fixed_b8_M1kg,1.000,9.810000,9.807921,-0.002079,-0.02119,-0.2119,6.082e-15,-1.677e-13,yes
+A_t2mm_h3_hr1_fixed_b8_M2kg,2.000,19.620000,19.617920,-0.002080,-0.01060,-0.2120,1.419e-14,-2.759e-13,yes

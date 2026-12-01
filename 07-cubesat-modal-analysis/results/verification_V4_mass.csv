@@ -1,0 +1,11 @@
+case,cad_structure_mass_g,mesh_structure_mass_g,difference_pct,within_0p1pct
+A_t1mm_h3_hr1_fixed_b8,357.8787,357.8698,-0.00246,yes
+A_t2mm_h3_hr1_fixed_b8,447.5187,447.5098,-0.00197,yes
+A_t3mm_h3_hr1_fixed_b8,537.1587,537.1498,-0.00164,yes
+B_h3_hr1_fixed_b8,268.2387,268.2298,-0.00329,yes
+C_t2mm_m13_h3_hr1_fixed_b8,356.4099,356.4010,-0.00247,yes
+A_t1mm_h2p5_hr1_fixed_b8,357.8787,357.8700,-0.00243,yes
+A_t2mm_h2p5_hr0p85_fixed_b8,447.5187,447.5125,-0.00138,yes
+B_h2p5_hr0p85_fixed_b8,268.2387,268.2325,-0.00231,yes
+C_t2mm_m13_h2p5_hr0p85_fixed_b8,356.4099,356.4037,-0.00174,yes
+A_t2mm_h4_hr1p5_fixed_b8,447.5187,447.4812,-0.00836,yes
