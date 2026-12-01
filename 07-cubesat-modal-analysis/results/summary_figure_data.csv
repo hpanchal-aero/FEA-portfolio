@@ -1,0 +1,66 @@
+figure,series,x,quantity,value
+architecture,A,lateral,frequency_Hz,120.814
+architecture,A,torsion,frequency_Hz,168.206
+architecture,A,rocking,frequency_Hz,1473.22
+architecture,A,axial,frequency_Hz,1278.04
+architecture,A,other,frequency_Hz,1687.7
+architecture,A,panel,frequency_Hz,1687.7
+architecture,B,lateral,frequency_Hz,100.134
+architecture,B,torsion,frequency_Hz,145.776
+architecture,B,rocking,frequency_Hz,1053.82
+architecture,B,axial,frequency_Hz,811.682
+architecture,B,other,frequency_Hz,417.916
+architecture,C,lateral,frequency_Hz,113.829
+architecture,C,torsion,frequency_Hz,159.453
+architecture,C,rocking,frequency_Hz,1370.17
+architecture,C,axial,frequency_Hz,1146.66
+architecture,C,other,frequency_Hz,977.436
+architecture,C,panel,frequency_Hz,3881.89
+panel_sweep,panel,1,frequency_Hz,1035.13
+panel_sweep,lateral,1,frequency_Hz,114.988
+panel_sweep,panel,2,frequency_Hz,1687.7
+panel_sweep,lateral,2,frequency_Hz,120.814
+panel_sweep,panel,3,frequency_Hz,2077.24
+panel_sweep,lateral,3,frequency_Hz,127.559
+panel_sweep,panel,1,ratio_to_2mm,0.61334
+panel_sweep,panel,2,ratio_to_2mm,1
+panel_sweep,panel,3,ratio_to_2mm,1.23081
+panel_sweep,lateral,1,ratio_to_2mm,0.951774
+panel_sweep,lateral,2,ratio_to_2mm,1
+panel_sweep,lateral,3,ratio_to_2mm,1.05583
+mass_sensitivity,lateral,552.490 g,frequency_Hz,152.241
+mass_sensitivity,torsion,552.490 g,frequency_Hz,211.465
+mass_sensitivity,axial,552.490 g,frequency_Hz,1490.32
+mass_sensitivity,panel,552.490 g,frequency_Hz,1687.7
+mass_sensitivity,lateral,882.490 g,frequency_Hz,120.814
+mass_sensitivity,torsion,882.490 g,frequency_Hz,168.206
+mass_sensitivity,axial,882.490 g,frequency_Hz,1278.04
+mass_sensitivity,panel,882.490 g,frequency_Hz,1687.7
+mass_sensitivity,lateral,1552.490 g,frequency_Hz,91.2821
+mass_sensitivity,torsion,1552.490 g,frequency_Hz,127.307
+mass_sensitivity,axial,1552.490 g,frequency_Hz,1012.4
+mass_sensitivity,panel,1552.490 g,frequency_Hz,1687.7
+mass_sensitivity,lateral,0.6261,ratio_to_baseline,1.26013
+mass_sensitivity,lateral,1.0000,ratio_to_baseline,1
+mass_sensitivity,lateral,1.7592,ratio_to_baseline,0.755559
+mass_sensitivity,torsion,0.6261,ratio_to_baseline,1.25718
+mass_sensitivity,torsion,1.0000,ratio_to_baseline,1
+mass_sensitivity,torsion,1.7592,ratio_to_baseline,0.756854
+mass_sensitivity,axial,0.6261,ratio_to_baseline,1.1661
+mass_sensitivity,axial,1.0000,ratio_to_baseline,1
+mass_sensitivity,axial,1.7592,ratio_to_baseline,0.792151
+mass_sensitivity,panel,0.6261,ratio_to_baseline,1
+mass_sensitivity,panel,1.0000,ratio_to_baseline,1
+mass_sensitivity,panel,1.7592,ratio_to_baseline,1
+participation,A,lateral_top_plate,mean_u_over_max_u,0.00552038
+participation,A,torsion_top_plate,mean_u_over_max_u,0.00216898
+participation,B,lateral_top_plate,mean_u_over_max_u,0.345684
+participation,B,torsion_top_plate,mean_u_over_max_u,0.144897
+participation,C,lateral_top_plate,mean_u_over_max_u,0.0456196
+participation,C,torsion_top_plate,mean_u_over_max_u,0.0156975
+participation,A,lateral_rails,mean_u_over_max_u,0.00259808
+participation,A,torsion_rails,mean_u_over_max_u,0.00180348
+participation,B,lateral_rails,mean_u_over_max_u,0.150192
+participation,B,torsion_rails,mean_u_over_max_u,0.110484
+participation,C,lateral_rails,mean_u_over_max_u,0.0233714
+participation,C,torsion_rails,mean_u_over_max_u,0.0140585
