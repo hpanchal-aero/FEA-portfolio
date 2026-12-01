@@ -1,0 +1,11 @@
+case,payload_mass_g,f_estimate_Hz,f_FE_Hz,deviation_pct,within_15pct
+A_t2mm_h3_hr1_fixed_b8,882.490,130.0624,120.8141,-7.111,yes
+A_t1mm_h3_hr1_fixed_b8,972.130,123.9209,114.9877,-7.209,yes
+A_t3mm_h3_hr1_fixed_b8,792.850,137.2181,127.5594,-7.039,yes
+A_t2mm_h3_hr1_fixed_b8_M1kg,552.490,164.3783,152.2411,-7.384,yes
+A_t2mm_h3_hr1_fixed_b8_M2kg,1552.490,98.0601,91.2821,-6.912,yes
+B_h3_hr1_fixed_b8,1061.770,118.5746,100.1345,-15.552,no
+C_t2mm_m13_h3_hr1_fixed_b8,973.599,123.8274,113.8287,-8.075,yes
+A_t2mm_h2p5_hr0p85_fixed_b8,882.488,130.0626,120.5340,-7.326,yes
+B_h2p5_hr0p85_fixed_b8,1061.768,118.5747,99.9152,-15.736,no
+C_t2mm_m13_h2p5_hr0p85_fixed_b8,973.596,123.8276,113.5911,-8.267,yes
