@@ -1,6 +1,6 @@
 # Project 07 Specification: CubeSat Modal Analysis
 
-Status: scope and baseline geometry approved 2026-11-28. Decisions D10 (payload rotary inertia, 2026-11-29) and D11 (variant C window pattern, 2026-11-30) were taken during implementation and are recorded in section 2 and section 4.
+Status: scope and baseline geometry approved 2026-11-28. Decisions D10 (payload rotary inertia, 2026-11-29) and D11 (variant C window pattern, 2026-11-30) were taken during implementation and are recorded in section 2 and section 4. Verification results are in section 9.1.
 
 ## 1. Research question and objective
 
@@ -135,13 +135,30 @@ Acceptance criteria are fixed here, before any run.
 | V5 | Tie-rod payload mode against a one-mass-on-a-spring estimate | within 15 % (the estimate idealises the end plates as rigid) |
 | V6 | CDS compliance script (section 3) | every numeric rule satisfied |
 
+### 9.1 Results
+
+Every number is reproduced by a script in `scripts/` from a record in `results/`.
+
+| ID | Result | Verdict | Record |
+|---|---|---|---|
+| V1 | Free-free solve of variant A (2 mm panels, h = 4 mm mesh): the equivalent frequencies sqrt(abs(eigenvalue))/(2 pi) of modes 1 to 6 are 0.00044 to 0.00196 Hz, at most 9.2e-4 % of the first elastic frequency (213.19 Hz). No special handling of the singular matrix: the input has no boundary block and a plain `*FREQUENCY` step, and CalculiX 2.23 returned the rigid-body modes as eigenvalues of magnitude below 1.6e-4 against 1.79e6 for the first elastic mode | met (limit 0.1 %) | `results/verification_V1_free_free.csv` |
+| V2 | Isolated rail cantilever, first bending frequency against the Euler-Bernoulli closed form (meshes of 2,227, 5,963 and 21,247 nodes): +0.097 %, +0.035 % and -0.001 %. The third mode, which is outside the criterion, is 2.4 to 2.5 % below Euler-Bernoulli and 0.36 to 0.49 % below the shear-corrected (Timoshenko) estimate | met (limit 2 %) | `results/verification_V2_rail_cantilever.csv` |
+| V3 | Mesh convergence of variant A (global size 4, 3 and 2.5 mm; rod size 1.5, 1.0 and 0.85 mm): modes 1 to 6 change between the two finest meshes by 0.21, 0.26, 0.23, 0.26, 0.22 and 0.31 %, every frequency decreasing on refinement. A 2 mm level (1,118,625 equations) could not be solved (section 12). Grid convergence index of the finest mesh for modes 1 to 6: 0.31, 0.64, 0.51, 1.14, 0.43 and 1.10 % | met (limit 1 %) | `results/convergence_A_t2mm_fixed_b8.csv`, `results/solver_limit_h2_level.txt` |
+| V4 | Structure mass, mesh against CAD volume times density, ten cases: -0.0014 to -0.0033 % at 3 and 2.5 mm, -0.0084 % at 4 mm. Static 1 g reaction at the fixed base against total mass times 9.81 N, five cases (1.0, 1.33 and 2.0 kg; variants A, B and C): -0.0106 to -0.0212 %, a constant shortfall of 0.0021 N (0.21 g) whose cause is not identified. The payload mass is the total minus the structure mass, so the total equals the target by construction and the gravity check is the independent test of the assembled input | met (limit 0.1 %) | `results/verification_V4_mass.csv`, `results/verification_V4_gravity.csv` |
+| V5 | Tie-rod payload mode against a one-mass-on-a-spring estimate (four fixed-fixed rods, rigid end plates, 192 E I / L^3 per rod): the FE frequency is 6.91 to 8.27 % below the estimate in all eight A and C cases (variant A baseline 7.11 %) and 15.55 % (3 mm mesh) and 15.74 % (2.5 mm mesh) below it for variant B | met for A and C, not met for B (limit 15 %, decision D12) | `results/verification_V5_tie_rod_spring.csv` |
+| V6 | CDS compliance of five models (A at 1, 2 and 3 mm, B, C): every shall rule met; 2.2.7 partial (rail edges rounded on the four long corner edges only), 2.2.9 met on a proxy (continuous rail edge length 100 %), 2.2.6 and 2.2.13 not modelled | met | `results/verification_V6_cds_compliance.csv` |
+
+V3 note: among modes 1 to 6 the observed order of convergence is below 1 for mode 6, so an order of 2 is assumed there and flagged in the file (the rule is in section 12). By Richardson extrapolation the 3 mm headline frequencies of modes 1 to 6 are 0.5 to 1.2 % above the extrapolated values.
+
+V5 note: in the lateral mode the top end plate moves at 0.346 of the maximum displacement in B against 0.046 in C and 0.006 in A (`results/participation.csv`), so the rigid-plate idealisation of the estimate does not hold for the open frame; this does not by itself identify the mechanism. In A the deviation of about 7 % occurs with a nearly stationary top plate, so it is not caused by global plate motion; local end fixity of the rods in the 3 mm plates is a candidate and has not been tested.
+
 ## 10. Validation
 
 Validation of the frequencies against test data is not claimed. Published 1U CubeSat first-mode frequencies span a wide range because designs, masses and constraints differ, so any comparison with them is a reasonableness check only. The CDS compliance check (V6) confirms conformance to the standard; it does not validate the model.
 
 ## 11. Predictions
 
-The predictions are registered after the geometry is fixed and before the first modal run, and are scored after the study, including the misses.
+The predictions are registered after the geometry is fixed and before the first modal run, and are scored after the study, including the misses. They and their scoring are in `docs/predictions.md`.
 
 ## 12. Known limitations
 
@@ -149,6 +166,11 @@ The predictions are registered after the geometry is fixed and before the first 
 - The payload is eight point masses (D10) with the rotary inertia of an assumed 90 mm x 90 mm x 80 mm block, rigidly coupled to the rods at their mid-plane. The block envelope is an assumption, and a real payload is not rigid and has its own modes.
 - The element-size ladder stops at 2.5 mm: a 2 mm level exceeded the capacity of the direct solver (SPOOLES) in this environment, which failed at about 1.1 million equations.
 - The windows of variant C have sharp corners.
+- V5 is not met for variant B (decision D12): the rigid-end-plate idealisation of the estimate does not hold for the open frame.
+- The gravity-reaction check shows a constant shortfall of 0.0021 N (0.21 g) in every case, independent of the total mass and of the variant; its cause is not identified.
+- The convergence-order rule of the V3 analysis (the observed order is used when it lies between 1 and 4, otherwise an order of 2 is assumed and flagged) was added after the first run, which gave unreliable error bars for modes with an observed order below 1.
+- The V2 rail cantilever is solved with its own input writer, not the writer used for the CubeSat cases.
+- An early version of the region classification used in the mode post-processing (`modes_summary.regions`) labelled nodes on the rail inner faces as side panel. It was corrected (a tolerance on the 41.5 mm limit) and the mode summaries were regenerated; only the region columns changed, and frequencies, payload and rotation columns and displacement maxima are unchanged.
 - The base is an idealised fixed support, not the real deployer contact.
 - No printed circuit boards, solar panels or other hardware.
 - Linear analysis with no damping.
