@@ -12,7 +12,7 @@ normalised columns of that file:
   rocking  payload rocking pair   |rotation x,y| >= 0.8       (mean of the two lowest)
   axial    payload axial          lowest mode with |payload z| > 0.2 (and none of the above)
   panel    lowest mode whose largest displacement lies in the region 'panel' (the rule registered in
-           docs/predictions.md, Addendum 2); not applicable to variant B, which has no panels
+           private prediction register); not applicable to variant B, which has no panels
   other    lowest mode that is none of the payload types (exploratory, not a registered quantity)
 Each cell shows the frequency in Hz, the mode number(s) and, for cases other than the reference,
 the ratio to the reference case.

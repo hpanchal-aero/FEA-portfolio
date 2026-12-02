@@ -158,7 +158,7 @@ Validation of the frequencies against test data is not claimed. Published 1U Cub
 
 ## 11. Predictions
 
-The predictions are registered after the geometry is fixed and before the first modal run, and are scored after the study, including the misses. They and their scoring are in `docs/predictions.md`.
+The predictions are registered after the geometry is fixed and before each modal run, and are scored after the study, including the misses. The register is a private working record and is not part of this repository; its scored summary is given in the README.
 
 ## 12. Known limitations
 

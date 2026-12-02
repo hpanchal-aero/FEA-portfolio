@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Does the mesh error cancel between variants?  (docs/predictions.md, Addendum 2, P25)
+Does the mesh error cancel between variants?  (private prediction register, P25)
 
     /usr/bin/python3 scripts/mesh_cancellation.py <ref_coarse>:<ref_fine> <case_coarse>:<case_fine> [...]
 
