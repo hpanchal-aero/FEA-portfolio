@@ -23,6 +23,8 @@ Objective: determine the first 20 natural frequencies, the mode shapes and the e
 | D9 | Tie rods | Four M3 (3 mm) stainless steel rods, 100 mm long, at (+/-35, +/-35) mm | M2 and M4 rods |
 | D10 | Payload rotary inertia (2026-11-29) | Eight point masses of one eighth of the payload mass each, at the corners of a box scaled to the rotary inertia of a uniform 90 mm x 90 mm x 80 mm block (the block envelope is an assumption), rigidly tied to the rod group at z = 0. Replaces the single translation-only point mass, which placed the payload torsion mode far too high in the first coarse run | A single point mass; a solid payload block of elements |
 | D11 | Variant C window pattern (2026-11-30) | One centred rectangular window in each of the four side panels, all identical, end plates closed, sized to remove about half of each panel's area. The CDS prescribes no pattern | A grid of circular lightening holes; windows on two opposing panels only |
+| D12 | Reading of V5 | The criterion (15 %) applies to every case as written: met for A and C, not met for B, and reported that way | Scoping V5 to A and C only; loosening the limit to 20 % |
+| D13 (2026-12-02) | Effective modal mass | Computed by an own script from the eigenvectors and lumped nodal masses, verified on the isolated rail cantilever; the table printed by CalculiX is not used (section 9.1) | Dropping effective modal mass; diagnosing the CalculiX table first |
 
 Assumptions made by the author (not review decisions):
 
@@ -117,7 +119,7 @@ The aluminium datasheet labels its Aluminum Association data "not for design", a
 
 - Frequency table for every variant and mass case.
 - Mode-shape figures made with PyVista.
-- Effective modal mass and participation factors.
+- Translational effective modal mass (own computation, D13) and displacement-based participation measures.
 - Frequency against mass, and the thickness and mass sensitivities.
 - Mesh convergence study.
 - CDS compliance report.
@@ -134,6 +136,7 @@ Acceptance criteria are fixed here, before any run.
 | V4 | Model mass against geometry volume times density | within 0.1 %, and total mass within 0.1 % of the target |
 | V5 | Tie-rod payload mode against a one-mass-on-a-spring estimate | within 15 % (the estimate idealises the end plates as rigid) |
 | V6 | CDS compliance script (section 3) | every numeric rule satisfied |
+| V7 | Effective modal mass script on the isolated rail cantilever (the V2 meshes) | sum over the first bending pair within 2 % of 0.6131 of the beam mass, sum over the second pair within 5 % of 0.1884, lumped mass within 0.01 % of rho W^2 L (added 2026-12-02 after V1 to V6 had been run; the criteria were fixed before this check was run) |
 
 ### 9.1 Results
 
@@ -147,10 +150,13 @@ Every number is reproduced by a script in `scripts/` from a record in `results/`
 | V4 | Structure mass, mesh against CAD volume times density, ten cases: -0.0014 to -0.0033 % at 3 and 2.5 mm, -0.0084 % at 4 mm. Static 1 g reaction at the fixed base against total mass times 9.81 N, five cases (1.0, 1.33 and 2.0 kg; variants A, B and C): -0.0106 to -0.0212 %, a constant shortfall of 0.0021 N (0.21 g) whose cause is not identified. The payload mass is the total minus the structure mass, so the total equals the target by construction and the gravity check is the independent test of the assembled input | met (limit 0.1 %) | `results/verification_V4_mass.csv`, `results/verification_V4_gravity.csv` |
 | V5 | Tie-rod payload mode against a one-mass-on-a-spring estimate (four fixed-fixed rods, rigid end plates, 192 E I / L^3 per rod): the FE frequency is 6.91 to 8.27 % below the estimate in all eight A and C cases (variant A baseline 7.11 %) and 15.55 % (3 mm mesh) and 15.74 % (2.5 mm mesh) below it for variant B | met for A and C, not met for B (limit 15 %, decision D12) | `results/verification_V5_tie_rod_spring.csv` |
 | V6 | CDS compliance of five models (A at 1, 2 and 3 mm, B, C): every shall rule met; 2.2.7 partial (rail edges rounded on the four long corner edges only), 2.2.9 met on a proxy (continuous rail edge length 100 %), 2.2.6 and 2.2.13 not modelled | met | `results/verification_V6_cds_compliance.csv` |
+| V7 | Effective modal mass script on the isolated rail cantilever (the three V2 meshes): the lumped mass equals rho W^2 L to the printed precision; the sum over the first bending pair is -0.28, -0.23 and -0.20 % from 0.6131 of the beam mass; the sum over the second pair is +0.79, +1.04 and +1.14 % from 0.1884 (see the effective modal mass note below) | met (limits 2 % and 5 %) | `results/effective_mass_v2_rail_h4p0.csv`, `results/effective_mass_v2_rail_h2p5.csv`, `results/effective_mass_v2_rail_h1p5.csv` |
 
 V3 note: among modes 1 to 6 the observed order of convergence is below 1 for mode 6, so an order of 2 is assumed there and flagged in the file (the rule is in section 12). By Richardson extrapolation the 3 mm headline frequencies of modes 1 to 6 are 0.5 to 1.2 % above the extrapolated values.
 
 V5 note: in the lateral mode the top end plate moves at 0.346 of the maximum displacement in B against 0.046 in C and 0.006 in A (`results/participation.csv`), so the rigid-plate idealisation of the estimate does not hold for the open frame; this does not by itself identify the mechanism. In A the deviation of about 7 % occurs with a nearly stationary top plate, so it is not caused by global plate motion; local end fixity of the rods in the 3 mm plates is a candidate and has not been tested.
+
+Effective modal mass note: CalculiX 2.23 prints an effective-modal-mass table in the `.dat` file, but for the baseline A case (h = 3 mm) its rows do not correspond to the frequency-ordered modes: x and y mass of about 0.49 and 0.51 appear in modes 5 and 6 and about 0.0009 in modes 1 and 2 (where the verified payload lateral pair lies), z mass of 1.17 appears in mode 3 (the payload z-torsion), and the translation totals are unequal (1.0677 in x and y, 1.1928 in z). The table is therefore not used (decision D13). Effective modal mass is computed instead by `scripts/effective_modal_mass.py` from the eigenvectors and lumped nodal masses, m_eff,d = (sum m_j phi_jd)^2 / (sum m_j |phi_j|^2), for a fixed base and a unit base translation in direction d. The quadratic tetrahedra use HRZ lumping (corner 6/216, mid-edge 32/216 of the element mass; the consistent-matrix diagonals behind these weights are asserted exactly in the script), and each payload tetrahedron carries m/4 per node. Verification on the isolated rail cantilever (the three V2 meshes): the lumped mass equals rho W^2 L to the printed precision; the effective mass summed over the first bending pair is 0.6114, 0.6117 and 0.6119 of the beam mass against the closed form 0.6131 (-0.28, -0.23 and -0.20 %), and over the second pair 0.1899, 0.1904 and 0.1906 against 0.1884 (+0.79, +1.04 and +1.14 %); the acceptance limits of 2 % and 5 % were fixed before the run (`results/effective_mass_v2_rail_h4p0.csv`, `_h2p5.csv`, `_h1p5.csv`). The two bending modes of the square section are degenerate, so only sums over the pair are meaningful. Results for the CubeSat baselines (h = 3 mm, fixed base, 1.33 kg) are in `results/effective_mass_<case>.csv`; the lumped mass reproduces the total of 1330.0000 g to a relative 2e-8. Over the 20 computed modes the cumulative translational effective mass is 0.911 (x and y) and 0.801 (z) of the total mass in A, 0.916 and 0.926 in B and 0.903 and 0.864 in C, so completeness of the 20 modes is not demonstrated. The fractions printed by CalculiX for case A (0.954, 0.954 and 0.982) do not agree with these values; the cause of the CalculiX anomaly is not identified.
 
 ## 10. Validation
 
@@ -166,6 +172,8 @@ The predictions are registered after the geometry is fixed and before each modal
 - The payload is eight point masses (D10) with the rotary inertia of an assumed 90 mm x 90 mm x 80 mm block, rigidly coupled to the rods at their mid-plane. The block envelope is an assumption, and a real payload is not rigid and has its own modes.
 - The element-size ladder stops at 2.5 mm: a 2 mm level exceeded the capacity of the direct solver (SPOOLES) in this environment, which failed at about 1.1 million equations.
 - The windows of variant C have sharp corners.
+- Effective modal mass is computed with an own script (D13), verified on the isolated cantilever only (translational, first and second bending), not against an independent solver for the CubeSat models. The 20 computed modes capture 80 to 93 % of the translational mass, so the mass in higher modes is not characterised.
+- The cause of the anomaly in the effective-modal-mass table printed by CalculiX was not diagnosed (D13).
 - V5 is not met for variant B (decision D12): the rigid-end-plate idealisation of the estimate does not hold for the open frame.
 - The gravity-reaction check shows a constant shortfall of 0.0021 N (0.21 g) in every case, independent of the total mass and of the variant; its cause is not identified.
 - The convergence-order rule of the V3 analysis (the observed order is used when it lies between 1 and 4, otherwise an order of 2 is assumed and flagged) was added after the first run, which gave unreliable error bars for modes with an observed order below 1.
